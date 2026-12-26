@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1320">
+<meta name="description" content="Moleküle in 3D: drehen, vergrößern, Atome antippen.">
+<title>Chemie · Moleküle in 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="bilder/icon-192.png">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{ "imports":{ "three":"./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<main id="buehne" aria-label="3D-Ansicht. Ziehen dreht, zwei Finger vergrößern."></main>
+<header>
+  <button type="button" id="wahl" aria-haspopup="dialog"><b id="titel">Chemie</b> <span id="titelFormel"></span><i aria-hidden="true">▾</i></button>
+  <button type="button" id="mehr" aria-haspopup="dialog" aria-label="Menü">⋯</button>
+</header>
+<footer>
+  <section id="karte" aria-live="polite" hidden>
+    <div id="inhalt"></div>
+    <div class="reihe"><a class="knopf" id="kasten" target="_blank" rel="noopener" hidden>🧱 Im Baukasten öffnen</a></div>
+  </section>
+  <nav id="arten" aria-label="Darstellung"></nav>
+</footer>
+<div id="meldung" role="status"></div>
+<p id="laden">Wird geladen …</p>
+
+<dialog id="liste" aria-label="Verbindung wählen">
+  <div class="kopf"><input id="suche" type="search" placeholder="Name oder Formel, z. B. H2O" autocomplete="off" aria-label="Verbindung suchen"><button type="button" data-zu>Schließen</button></div>
+  <div id="funde"></div>
+</dialog>
+
+<dialog id="menue" aria-label="Menü">
+  <div class="kopf"><h2>Chemie</h2><button type="button" data-zu>Schließen</button></div>
+  <div class="reihe"><button type="button" id="installieren">Als App installieren</button><button type="button" id="teilen">Teilen</button></div>
+  <p>Ziehen dreht das Molekül, zwei Finger (oder das Mausrad) vergrößern und verschieben. Ein Atom antippen zeigt, was es ist und woran es hängt.</p>
+  <p>Die Formen sind gerechnete Näherungen (mit <a href="https://www.rdkit.org/">RDKit</a>), bei sehr kleinen Molekülen gemessene Werte. Echte Moleküle bewegen sich und haben oft mehrere Formen. Kristalle sind kleine Ausschnitte.</p>
+  <p>Zum Lernen, nicht für medizinische Entscheidungen.</p>
+  <p>3D-Darstellung mit <a href="lib/three-LICENSE">three.js (MIT-Lizenz)</a>.</p>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

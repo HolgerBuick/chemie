@@ -1,0 +1,138 @@
+// Bedienung: verbindet Daten, Ansicht und Adresse.
+import { lade } from './daten.js';
+import { Szene } from './szene.js';
+import { DARSTELLUNGEN } from './darstellungen.js';
+import { DRIN, sage, imBaukasten } from './baukasten.js';
+
+const $ = s => document.querySelector(s), ANFANG = 'molekuele/koffein';
+const el = (name, was = {}, ...kinder) => { const e = document.createElement(name); for (const [k, w] of Object.entries(was)) if (k.startsWith('on')) e[k] = w; else e.setAttribute(k, w); e.append(...kinder.filter(k => k != null && k !== false)); return e; };
+const merke = { lies:k => { try { return localStorage.getItem('chemie:' + k); } catch { return null; } }, schreib:(k, w) => { try { localStorage.setItem('chemie:' + k, w); } catch {} } };
+
+let daten, szene, jetzt, atom = null, markiert = null;
+let art = DARSTELLUNGEN.find(d => d.id === merke.lies('art')) ?? DARSTELLUNGEN[0];
+let uhr; function melde(text, ms = 4000) { $('#meldung').textContent = text; clearTimeout(uhr); uhr = setTimeout(() => $('#meldung').textContent = '', ms); }
+
+const kleinDrin = () => DRIN && innerHeight < 480;
+const rand = () => ({ oben:kleinDrin() ? 44 : 64, unten:kleinDrin() ? 8 : $('footer').offsetHeight + 8 });
+const punkt = e => el('span', { class:'punkt', style:'background:' + daten.elemente[e].farbe, 'aria-hidden':'true' });
+const BINDUNG = { 1:'einfach', 2:'doppelt', 3:'dreifach' };
+
+function maleKarte() {
+  const v = jetzt, kristall = v.gruppe === 'kristalle', k = { replaceChildren:(...l) => $('#inhalt').replaceChildren(...l.filter(Boolean)) };
+  if (atom === null) {
+    k.replaceChildren(
+      el('h1', {}, v.name, ' ', el('span', { class:'leise' }, v.formel)),
+      v.auch.length ? el('p', { class:'leise' }, 'Auch: ' + v.auch.join(', ')) : null,
+      el('p', {}, v.text),
+      el('div', { class:'reihe' }, ...[...daten.zaehle(v)].map(([e, n]) => el('button', { type:'button', 'aria-pressed':String(markiert === e), onclick:() => markiere(e) }, punkt(e), `${n} ${daten.elemente[e].name}`))),
+    );
+  } else {
+    const e = v.atome[atom][0], n = daten.nachbarn(v, atom);
+    k.replaceChildren(
+      el('h1', {}, punkt(e), ' ', daten.elemente[e].name + 'atom'),
+      el('p', { class:'leise' }, `in ${v.name} · ${kristall ? 'Nachbarn' : 'verbunden mit'}: ${n.length}`),
+      el('div', { class:'reihe' }, ...n.map(x => el('button', { type:'button', onclick:() => waehleAtom(x.atom) }, punkt(v.atome[x.atom][0]), daten.elemente[v.atome[x.atom][0]].name + (kristall ? '' : ' · ' + BINDUNG[x.ordnung])))),
+      el('div', { class:'reihe' }, el('button', { type:'button', onclick:() => waehleAtom(null) }, `← ${v.name}`)),
+    );
+  }
+  $('#karte').hidden = false; $('#karte').scrollTop = 0;
+}
+function markiere(e) {
+  markiert = markiert === e ? null : e;
+  szene.hebe(markiert ? jetzt.atome.flatMap(([x], i) => x === markiert ? [i] : []) : []); maleKarte();
+}
+/** Zeigt, was jetzt gilt, in Kopf, Karte und Adresse. */
+function nachfuehren() {
+  const id = daten.kennung(jetzt, atom);
+  maleKarte();
+  $('#kasten').href = imBaukasten(id); $('#kasten').hidden = DRIN;
+  history.replaceState(history.state, '', '#s=' + id);
+}
+function zeige(v, nr = null) {
+  const neu = v !== jetzt; jetzt = v; atom = nr; markiert = null;
+  $('#titel').textContent = v.name; $('#titelFormel').textContent = v.formel; document.title = v.name + ' · Chemie';
+  nachfuehren();   // erst die Karte, damit die Ansicht ihre Höhe kennt
+  if (neu) szene.zeige(v, daten.elemente, art);
+  szene.hebe(nr === null ? [] : [nr]);
+  merke.schreib('zuletzt', v.id);
+}
+// Von der Person gewählt: die umgebende Seite erfährt es
+function waehleAtom(nr) { zeige(jetzt, nr); sage('gewaehlt', { id:daten.kennung(jetzt, nr) }); }
+function waehle(v) { zeige(v); sage('gewaehlt', { id:daten.kennung(v) }); }
+
+// Von außen angesteuert: #s=molekuele/wasser oder ein einzelnes Atom. Löst nie „gewaehlt“ aus.
+function vonAdresse() {
+  let roh = location.hash.match(/^#s=(.+)$/)?.[1] ?? '';
+  try { roh = decodeURIComponent(roh); } catch {}
+  const t = daten.finde(roh);
+  if (t) return zeige(t.v, t.atom);
+  if (roh) melde('Dazu gibt es hier noch nichts.');
+  if (!jetzt) zeige(daten.nach.get(!DRIN && merke.lies('zuletzt')) ?? daten.finde(ANFANG).v);
+}
+
+// ---------- Darstellung ----------
+function maleArten() {
+  $('#arten').replaceChildren(...DARSTELLUNGEN.map(d => el('button', { type:'button', 'aria-pressed':String(d === art), onclick:() => {
+    art = d; merke.schreib('art', d.id); maleArten(); szene.zeige(jetzt, daten.elemente, art, false);
+    szene.hebe(atom !== null ? [atom] : markiert ? jetzt.atome.flatMap(([x], i) => x === markiert ? [i] : []) : []);
+  } }, d.name)), el('button', { type:'button', 'aria-pressed':String(szene.buchstaben), onclick:() => { szene.setzeBuchstaben(!szene.buchstaben); merke.schreib('buchstaben', szene.buchstaben ? '1' : ''); maleArten(); } }, 'Buchstaben'));
+}
+
+// ---------- Liste und Menü ----------
+function maleListe() {
+  const text = $('#suche').value.trim(), l = daten.suche(text);
+  const knopf = v => el('button', { type:'button', ...v === jetzt && { 'aria-pressed':'true' }, onclick:() => { $('#liste').close(); waehle(v); } }, v.name, el('span', {}, v.formel));
+  $('#funde').replaceChildren(...!l.length ? [el('p', { class:'leise' }, 'Nichts gefunden.')] : text ? [el('h3', {}, `${l.length} gefunden`), ...l.map(knopf)]
+    : daten.gruppen.flatMap(g => [el('h3', {}, g.name), ...l.filter(v => v.gruppe === g.id).map(knopf)]));
+}
+// Braucht ein Fenster mehr Höhe, als der Rahmen hat, bittet die Seite um den ganzen Bildschirm
+function oeffne(d) { if (kleinDrin()) sage('platz', { ganz:true }); d.showModal(); }
+for (const d of document.querySelectorAll('dialog')) {
+  d.addEventListener('close', () => sage('platz', { ganz:false }));
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-zu]')) d.close(); });
+}
+$('#wahl').onclick = () => { $('#suche').value = ''; maleListe(); oeffne($('#liste')); $('#liste').scrollTop = 0; };
+$('#suche').oninput = maleListe;
+$('#suche').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#funde button')?.click(); } };
+$('#mehr').onclick = () => oeffne($('#menue'));
+
+const ADRESSE = 'https://holgerbuick.github.io/chemie/';
+$('#teilen').onclick = async () => {
+  const url = ADRESSE + location.hash;
+  try {
+    if (navigator.share) await navigator.share({ title:jetzt.name + ' in 3D', url });
+    else { await navigator.clipboard.writeText(url); $('#menue').close(); melde('Link kopiert'); }
+  } catch (f) { if (f.name !== 'AbortError') { $('#menue').close(); melde(url, 8000); } }
+};
+let angebot;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
+$('#installieren').onclick = async () => {
+  if (angebot) { angebot.prompt(); await angebot.userChoice; angebot = null; return; }
+  $('#menue').close(); melde(/iphone|ipad/i.test(navigator.userAgent) ? 'Unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.' : 'Im Menü des Browsers „App installieren“ wählen.', 6000);
+};
+if (DRIN) $('#installieren').hidden = true;
+
+// ---------- Ohne Netz ----------
+// sw.js speichert alles beim ersten Besuch; die umgebende Seite erfährt, ob es geklappt hat.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js')
+  .then(async r => {
+    const w = r.installing ?? r.waiting ?? r.active;
+    if (w.state !== 'activated') await new Promise((ja, nein) => w.addEventListener('statechange', () => w.state === 'activated' ? ja() : w.state === 'redundant' && nein(Error('nicht gespeichert'))));
+    sage('offline', { fertig:1, gesamt:1 });
+  }).catch(() => sage('offline', { fehler:true }));
+
+// ---------- Start ----------
+const passeAn = () => document.documentElement.classList.toggle('klein-drin', kleinDrin());
+passeAn(); addEventListener('resize', passeAn);
+try {
+  daten = await lade();
+  szene = new Szene($('#buehne'), { rand, getippt:nr => { if (nr !== atom) waehleAtom(nr); else if (nr === null && markiert) markiere(markiert); } });
+  szene.buchstaben = !!merke.lies('buchstaben');
+  maleArten(); vonAdresse(); szene.groesse();
+  addEventListener('hashchange', vonAdresse);
+  $('#laden').hidden = true;
+  window.chemie = { daten, szene, get jetzt() { return jetzt; }, get atom() { return atom; } };
+  sage('bereit');
+} catch (f) {
+  console.error(f); $('#laden').textContent = f.message.includes('WebGL') ? 'Dieses Gerät kann keine räumlichen Bilder zeigen.' : 'Konnte nicht laden. Besteht eine Verbindung?';
+}
