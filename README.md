@@ -1,6 +1,6 @@
 # Chemie
 
-Moleküle in 3D: drehen, vergrößern, Atome antippen. 152 Verbindungen, läuft am Handy und nach dem ersten Besuch ohne Netz.
+Moleküle in 3D: drehen, vergrößern, Atome antippen. 153 Verbindungen, läuft am Handy und nach dem ersten Besuch ohne Netz.
 Teil des [Baukastens](https://github.com/HolgerBuick/baukasten), Schnittstelle in `UEBERGABE.md`.
 
 ## Aufbau
@@ -17,4 +17,4 @@ Teil des [Baukastens](https://github.com/HolgerBuick/baukasten), Schnittstelle i
 `node tests/pruefe.mjs` (braucht Playwright). Ansehen: `node tests/server.mjs 8801`, dann `http://localhost:8801/chemie/`.
 
 ## Lizenzen
-3D-Darstellung mit [three.js](https://threejs.org/) (MIT, `lib/three-LICENSE`). Formen gerechnet mit [RDKit](https://www.rdkit.org/) (BSD); RDKit selbst wird nicht ausgeliefert.
+3D-Darstellung mit [three.js](https://threejs.org/) (MIT, `lib/three-LICENSE`). Formen gerechnet mit [RDKit](https://www.rdkit.org/) (BSD); RDKit selbst wird nicht ausgeliefert. Vitamin B12 aus der Protein Data Bank (CC0, `build/vorlagen/`).

@@ -165,10 +165,10 @@ LISTE = [
  ('thromboxan', 'Thromboxan', ['Thromboxan A2'], 'botenstoffe', 5280497, 'CCCCC[C@@H](/C=C/[C@@H]1[C@H]([C@@H]2C[C@@H](O2)O1)C/C=C\\CCCC(=O)O)O', 'Lässt Blutplättchen verklumpen.'),
 ]
 
-NAMEN = {'H': 'Wasserstoff', 'C': 'Kohlenstoff', 'N': 'Stickstoff', 'O': 'Sauerstoff', 'S': 'Schwefel', 'P': 'Phosphor', 'Cl': 'Chlor', 'Na': 'Natrium', 'Fe': 'Eisen'}
+NAMEN = {'H': 'Wasserstoff', 'C': 'Kohlenstoff', 'N': 'Stickstoff', 'O': 'Sauerstoff', 'S': 'Schwefel', 'P': 'Phosphor', 'Cl': 'Chlor', 'Na': 'Natrium', 'Fe': 'Eisen', 'Co': 'Kobalt'}
 # Farben wie im Chemieunterricht (CPK); r = Kugel im Kugel-Stab-Bild, voll = Van-der-Waals-Radius, beides in Ångström
 ELEMENTE = {'H': ('#f2f2f2', .25, 1.20), 'C': ('#555b66', .38, 1.70), 'N': ('#3d63dd', .37, 1.55), 'O': ('#e0412f', .36, 1.52),
-            'S': ('#e3c21c', .45, 1.80), 'P': ('#f08a24', .45, 1.80), 'Cl': ('#45b34a', .45, 1.75), 'Na': ('#9a5fd0', .50, 1.60), 'Fe': ('#c96a2b', .55, 1.95)}
+            'S': ('#e3c21c', .45, 1.80), 'P': ('#f08a24', .45, 1.80), 'Cl': ('#45b34a', .45, 1.75), 'Na': ('#9a5fd0', .50, 1.60), 'Fe': ('#c96a2b', .55, 1.95), 'Co': ('#e0699a', .55, 1.95)}
 
 
 def formel(elemente):
@@ -273,6 +273,25 @@ def gitter(art):
     return atome, lage, bind
 
 
+# Zu verwickelt zum Selberrechnen: fertige Form aus der Ligandensammlung der Protein Data Bank (CC0),
+# https://files.rcsb.org/ligands/download/<Code>_ideal.sdf, abgelegt in build/vorlagen/
+VORLAGEN = [
+ ('vitamin-b12', 'Vitamin B12', ['Cobalamin', 'Cyanocobalamin'], 'vitamine', 'CNC', 'Das größte Vitamin, mit einem Kobaltatom in der Mitte. Nötig für Blutbildung und Nerven.'),
+]
+
+
+def vorlage(code):
+    z = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vorlagen', code + '.sdf')).read().split('\n')
+    na, nb = int(z[3][:3]), int(z[3][3:6])
+    atome = [l[31:34].strip().capitalize() for l in z[4:4 + na]]
+    lage = [[float(l[i:i + 10]) for i in (0, 10, 20)] for l in z[4:4 + na]]
+    bind = [[int(l[:3]) - 1, int(l[3:6]) - 1, int(l[6:9])] for l in z[4 + na:4 + na + nb]]
+    # Die Sammlung setzt manchmal einen Wasserstoff auf ein geladenes Sauerstoffatom, viel zu nah: weg damit
+    weg = {h for a, b, _ in bind for h in (a, b) if atome[h] == 'H' and math.dist(lage[a], lage[b]) < .6}
+    neu = {i: n for n, i in enumerate(i for i in range(na) if i not in weg)}
+    return [atome[i] for i in neu], [lage[i] for i in neu], [[neu[a], neu[b], o] for a, b, o in bind if a in neu and b in neu]
+
+
 KRISTALLE = [
  ('kochsalz', 'Kochsalz', ['Natriumchlorid', 'Salz'], None, 'NaCl', 'Ein Ausschnitt aus dem Kristall: Natrium und Chlor wechseln sich ab. Die Stäbe zeigen nur, wer neben wem sitzt.'),
  ('diamant', 'Diamant', [], None, 'C', 'Jedes Kohlenstoffatom hält vier Nachbarn. Darum ist Diamant so hart. Ein kleiner Ausschnitt.'),
@@ -299,6 +318,9 @@ def baue():
         liste.append(eintrag(kennung, name, auch, gruppe, cid, text, atome, lage, bind, ANDERS.get(kennung) or formel(atome), dreh=kennung not in GEMESSEN and kennung != 'wasser'))
         if kennung == 'wasser':   # Winkel nach unten geöffnet, wie im Schulbuch
             liste[-1]['atome'] = [['O', 0, .39, 0], ['H', .757, -.196, 0], ['H', -.757, -.196, 0]]
+    for kennung, name, auch, gruppe, code, text in VORLAGEN:
+        atome, lage, bind = vorlage(code)
+        liste.append(eintrag(kennung, name, auch, gruppe, None, text, atome, lage, bind, formel(atome)))
     for kennung, name, auch, cid, f, text in KRISTALLE:
         atome, lage, bind = gitter(kennung)
         liste.append(eintrag(kennung, name, auch, 'kristalle', cid, text, atome, lage, bind, f, dreh=False))

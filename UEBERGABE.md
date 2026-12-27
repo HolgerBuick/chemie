@@ -7,7 +7,7 @@ Es wird direkt immer nur auf main gepusht.“
 
 ## Stand
 Alles veröffentlicht und live nachgesehen (26.12.2026):
-- Seite: https://holgerbuick.github.io/chemie/ (`node tests/pruefe.mjs`, 11 Prüfungen). 152 Verbindungen, vier Darstellungen, ohne Netz nutzbar.
+- Seite: https://holgerbuick.github.io/chemie/ (`node tests/pruefe.mjs`, 11 Prüfungen). 153 Verbindungen, vier Darstellungen, ohne Netz nutzbar.
 - Baukasten: Ansicht „Chemie 3D“, Moleküle kommen von hier.
 - Home (tsoo.de): Eintrag „Chemie 3D“ unter „Zum Verbinden“.
 
