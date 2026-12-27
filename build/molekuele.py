@@ -10,7 +10,7 @@ from rdkit.Chem import AllChem, rdMolDescriptors
 ZIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'daten', 'molekuele.json')
 
 GRUPPEN = [('luft', 'Luft und Gase'), ('alltag', 'Küche und Haushalt'), ('brennstoffe', 'Brennstoffe'),
-           ('zucker', 'Zucker'), ('aminos', 'Aminosäuren'), ('koerper', 'Im Körper'), ('wirkstoffe', 'Wirkstoffe'), ('kristalle', 'Kristalle')]
+           ('zucker', 'Zucker'), ('aminos', 'Aminosäuren'), ('koerper', 'Im Körper'), ('stoffwechsel', 'Stoffwechsel'), ('vitamine', 'Vitamine und Helfer'), ('botenstoffe', 'Botenstoffe'), ('wirkstoffe', 'Wirkstoffe'), ('kristalle', 'Kristalle')]
 
 # Kennung, Name, weitere Namen, Gruppe, PubChem-Nummer (für MolView; nur geprüfte eintragen: zur Struktur passend bei PubChem oder Wikidata), SMILES, Text
 LISTE = [
@@ -93,12 +93,82 @@ LISTE = [
  ('lysin', 'Lysin', ['L-Lysin'], 'aminos', None, 'N[C@@H](CCCCN)C(=O)O', 'Basisch, mit langer Seitenkette. Unentbehrlich.'),
  ('arginin', 'Arginin', ['L-Arginin'], 'aminos', None, 'N[C@@H](CCCNC(=N)N)C(=O)O', 'Basisch. Daraus entsteht Stickstoffmonoxid.'),
  ('histidin', 'Histidin', ['L-Histidin'], 'aminos', None, 'N[C@@H](Cc1c[nH]cn1)C(=O)O', 'Trägt einen Ring mit zwei Stickstoffatomen. Daraus entsteht Histamin.'),
+ ('brenztraubensaeure', 'Brenztraubensäure', ['Pyruvat'], 'stoffwechsel', 1060, 'CC(=O)C(=O)O', 'Endprodukt der Glykolyse, ein zentraler Knotenpunkt des Stoffwechsels.'),
+ ('glucose-6-phosphat', 'Glucose-6-phosphat', ['Glukose-6-phosphat'], 'stoffwechsel', None, 'O=P(O)(O)OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O', 'Erster Schritt: Traubenzucker bekommt eine Phosphatgruppe und bleibt so in der Zelle.'),
+ ('fructose-6-phosphat', 'Fructose-6-phosphat', ['Fruktose-6-phosphat'], 'stoffwechsel', 69507, 'C([C@H]([C@H]([C@@H](C(=O)CO)O)O)O)OP(=O)(O)O', 'Zwischenstufe der Glykolyse, aus Glucose-6-phosphat umgebaut.'),
+ ('fructose-1-6-bisphosphat', 'Fructose-1,6-bisphosphat', ['Fruktose-1,6-bisphosphat'], 'stoffwechsel', 10267, 'C([C@@H]1[C@H]([C@@H]([C@](O1)(COP(=O)(O)O)O)O)O)OP(=O)(O)O', 'Zucker mit zwei Phosphatgruppen, wird in der Glykolyse in zwei Hälften gespalten.'),
+ ('fructose-2-6-bisphosphat', 'Fructose-2,6-bisphosphat', ['Fruktose-2,6-bisphosphat'], 'stoffwechsel', 105021, 'C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)OP(=O)(O)O)O)O)OP(=O)(O)O', 'Ein Signalstoff, der die Glykolyse in der Leber antreibt.'),
+ ('dihydroxyacetonphosphat', 'Dihydroxyacetonphosphat', ['DHAP'], 'stoffwechsel', 668, 'C(C(=O)COP(=O)(O)O)O', 'Eine der beiden Hälften, in die der Zucker in der Glykolyse zerfällt.'),
+ ('glycerinaldehyd-3-phosphat', 'Glycerinaldehyd-3-phosphat', ['Glyceraldehyd-3-phosphat'], 'stoffwechsel', 729, 'O=C[C@H](O)COP(=O)(O)O', 'Die zweite Hälfte des Zuckers, hier geht die Glykolyse weiter.'),
+ ('bisphosphoglycerat-1-3', '1,3-Bisphosphoglycerat', [], 'stoffwechsel', 683, 'O=P(O)(O)OC[C@@H](O)C(=O)OP(=O)(O)O', 'Energiereiche Zwischenstufe, die ein ATP liefert.'),
+ ('phosphoglycerat-3', '3-Phosphoglycerat', [], 'stoffwechsel', 724, 'O=C(O)[C@H](O)COP(=O)(O)O', 'Zwischenstufe der Glykolyse nach dem ersten ATP.'),
+ ('bisphosphoglycerat-2-3', '2,3-Bisphosphoglycerat', [], 'stoffwechsel', 61, 'O=C(O)[C@@H](COP(O)(O)=O)OP(O)(O)=O', 'Hilft dem Hämoglobin in den roten Blutkörperchen, Sauerstoff abzugeben.'),
+ ('phosphoenolpyruvat', 'Phosphoenolpyruvat', ['PEP'], 'stoffwechsel', 1005, 'C=C(C(=O)O)OP(=O)(O)O', 'Sehr energiereich. Liefert im letzten Schritt der Glykolyse ATP.'),
+ ('glucose-1-phosphat', 'Glucose-1-phosphat', ['Glukose-1-phosphat'], 'stoffwechsel', 65533, 'C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)OP(=O)(O)O)O)O)O)O', 'Wird beim Abbau von Glykogen abgespalten.'),
+ ('udp-glucose', 'UDP-Glucose', ['UDP-Glukose'], 'stoffwechsel', 8629, 'C1=CN(C(=O)NC1=O)[C@H]2[C@@H]([C@@H]([C@H](O2)COP(=O)(O)OP(=O)(O)O[C@@H]3[C@@H]([C@H]([C@@H]([C@H](O3)CO)O)O)O)O)O', 'Aktivierter Traubenzucker, Baustein zum Aufbau von Glykogen.'),
+ ('ribose-5-phosphat', 'Ribose-5-phosphat', [], 'stoffwechsel', 77982, 'C([C@H]([C@H]([C@H](C=O)O)O)O)OP(=O)(O)O', 'Zuckerbaustein für DNA, RNA und ATP.'),
+ ('isocitronensaeure', 'Isocitronensäure', ['Isocitrat'], 'stoffwechsel', 1198, 'O=C(O)C[C@H](C(=O)O)[C@@H](O)C(=O)O', 'Station im Citratzyklus.'),
+ ('alpha-ketoglutarsaeure', 'α-Ketoglutarsäure', ['Alpha-Ketoglutarat'], 'stoffwechsel', 51, 'O=C(O)CCC(=O)C(=O)O', 'Station im Citratzyklus und Drehscheibe für Aminosäuren.'),
+ ('succinyl-coa', 'Succinyl-CoA', [], 'stoffwechsel', 92133, 'CC(C)(COP(=O)(O)OP(=O)(O)OC[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=NC3=C2N=CN=C3N)O)OP(=O)(O)O)[C@H](C(=O)NCCC(=O)NCCSC(=O)CCC(=O)O)O', 'Station im Citratzyklus und Baustein für Häm.'),
+ ('bernsteinsaeure', 'Bernsteinsäure', ['Succinat'], 'stoffwechsel', None, 'C(CC(=O)O)C(=O)O', 'Station im Citratzyklus.'),
+ ('fumarsaeure', 'Fumarsäure', ['Fumarat'], 'stoffwechsel', None, 'C(=C/C(=O)O)\\C(=O)O', 'Station im Citratzyklus mit einer Doppelbindung.'),
+ ('aepfelsaeure', 'Äpfelsäure', ['Malat'], 'stoffwechsel', None, 'O=C(O)C[C@H](O)C(=O)O', 'Station im Citratzyklus. Macht auch Äpfel sauer.'),
+ ('oxalessigsaeure', 'Oxalessigsäure', ['Oxalacetat'], 'stoffwechsel', 970, 'C(C(=O)C(=O)O)C(=O)O', 'Nimmt am Anfang des Citratzyklus das Acetyl-CoA auf.'),
+ ('acetyl-coa', 'Acetyl-CoA', [], 'stoffwechsel', 444493, 'CC(=O)SCCNC(=O)CCNC(=O)[C@@H](C(C)(C)COP(=O)(O)OP(=O)(O)OC[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=NC3=C2N=CN=C3N)O)OP(=O)(O)O)O', 'Aktivierte Essigsäure, Eingang in den Citratzyklus.'),
+ ('malonyl-coa', 'Malonyl-CoA', [], 'stoffwechsel', 644066, 'CC(C)(COP(O)(=O)OP(O)(=O)OC[C@H]1O[C@H]([C@H](O)[C@@H]1OP(O)(O)=O)n1cnc2c(N)ncnc12)[C@@H](O)C(=O)NCCC(=O)NCCSC(=O)CC(O)=O', 'Baustein, mit dem Fettsäuren verlängert werden.'),
+ ('palmitoyl-coa', 'Palmitoyl-CoA', ['Acyl-CoA'], 'stoffwechsel', 644109, '[C@@H]1(N2C3=C(C(=NC=N3)N)N=C2)O[C@H](COP(OP(OCC(C)([C@H](C(NCCC(NCCSC(CCCCCCCCCCCCCCC)=O)=O)=O)O)C)(=O)O)(=O)O)[C@H]([C@H]1O)OP(O)(O)=O', 'Ein Beispiel für Acyl-CoA: eine aktivierte Fettsäure.'),
+ ('mevalonsaeure', 'Mevalonsäure', ['Mevalonat'], 'stoffwechsel', 439230, 'C[C@@](O)(CCO)CC(=O)O', 'Frühe Vorstufe von Cholesterin. Hier setzen Statine an.'),
+ ('acetessigsaeure', 'Acetessigsäure', ['Acetoacetat'], 'stoffwechsel', 96, 'CC(=O)CC(=O)O', 'Ein Ketonkörper, Brennstoff beim Fasten.'),
+ ('hydroxybuttersaeure', 'β-Hydroxybuttersäure', ['Beta-Hydroxybutyrat'], 'stoffwechsel', None, 'C[C@@H](O)CC(=O)O', 'Der häufigste Ketonkörper im Blut.'),
+ ('palmitinsaeure', 'Palmitinsäure', ['Palmitat'], 'stoffwechsel', None, 'CCCCCCCCCCCCCCCC(=O)O', 'Gesättigte Fettsäure mit 16 Kohlenstoffatomen.'),
+ ('arachidonsaeure', 'Arachidonsäure', [], 'stoffwechsel', 444899, 'CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCC(=O)O', 'Ungesättigte Fettsäure, Ausgangsstoff für Entzündungsbotenstoffe.'),
+ ('carbamoylphosphat', 'Carbamoylphosphat', [], 'stoffwechsel', 278, 'C(=O)(N)OP(=O)(O)O', 'Erster Schritt zum Harnstoff.'),
+ ('ornithin', 'Ornithin', [], 'stoffwechsel', None, 'NCCC[C@H](N)C(O)=O', 'Trägermolekül im Harnstoffzyklus.'),
+ ('citrullin', 'Citrullin', [], 'stoffwechsel', None, 'N[C@@H](CCCNC(N)=O)C(O)=O', 'Zwischenstufe im Harnstoffzyklus.'),
+ ('argininobernsteinsaeure', 'Argininobernsteinsäure', ['Argininosuccinat'], 'stoffwechsel', None, 'C(C[C@@H](C(=O)O)N)CN=C(N)N[C@@H](CC(=O)O)C(=O)O', 'Zwischenstufe im Harnstoffzyklus, zerfällt zu Arginin.'),
+ ('harnsaeure', 'Harnsäure', [], 'stoffwechsel', 1175, 'C12=C(NC(=O)N1)NC(=O)NC2=O', 'Abbauprodukt der Purine. Zu viel davon führt zu Gicht.'),
+ ('uracil', 'Uracil', [], 'stoffwechsel', 1174, 'C1=CNC(=O)NC1=O', 'Base der RNA, der Buchstabe U.'),
+ ('haem', 'Häm', ['Häm b'], 'stoffwechsel', 444098, 'C=CC1=C(C)C2=CC3=NC(=CC4=C(CCC(=O)O)C(C)=C(N4)C=C4N=C(C=C1N2)C(C)=C4C=C)C(CCC(=O)O)=C3C', 'Ring mit einem Eisenatom in der Mitte. Bindet im Blut den Sauerstoff.'),
+ ('biliverdin', 'Biliverdin', [], 'stoffwechsel', 5280353, 'C=CC/1=C(C)C(=N\\C1=C(/C2=C(C)C(CCC(=O)O)=C(\\C(=C/3\\C(CCC(=O)O)=C(C)C(\\C(=C/4\\C(C)=C(C=C)C(=N4)O)\\[H])=N3)\\[H])N2)\\[H])O', 'Grünes Abbauprodukt von Häm.'),
+ ('bilirubin', 'Bilirubin', [], 'stoffwechsel', 5280352, 'CC1=C(NC(=C1CCC(=O)O)CC2=C(C(=C(N2)/C=C\\3/C(=C(C(=O)N3)C)C=C)C)CCC(=O)O)/C=C\\4/C(=C(C(=O)N4)C=C)C', 'Gelbes Abbauprodukt von Häm. Staut es sich, entsteht Gelbsucht.'),
+ ('kreatin', 'Kreatin', [], 'stoffwechsel', 586, 'CN(CC(=O)O)C(=N)N', 'Energiespeicher im Muskel.'),
+ ('kreatinphosphat', 'Kreatinphosphat', [], 'stoffwechsel', None, 'CN(CC(=O)O)/C(=N/P(=O)(O)O)/N', 'Füllt im Muskel blitzschnell das ATP auf.'),
+ ('kreatinin', 'Kreatinin', [], 'stoffwechsel', 26009888, 'CN1CC(=O)N=C1N', 'Abbauprodukt von Kreatin, Messwert für die Niere.'),
+ ('vitamin-b1', 'Vitamin B1', ['Thiamin'], 'vitamine', 1130, 'CC1=C(SC=[N+]1CC2=CN=C(N=C2N)C)CCO', 'Hilft beim Verwerten von Zucker.'),
+ ('vitamin-b2', 'Vitamin B2', ['Riboflavin'], 'vitamine', 493570, 'CC1=CC2=C(C=C1C)N(C3=NC(=O)NC(=O)C3=N2)C[C@@H]([C@@H]([C@@H](CO)O)O)O', 'Gelber Stoff, Baustein von FAD.'),
+ ('vitamin-b3', 'Vitamin B3', ['Niacin', 'Nicotinsäure'], 'vitamine', None, 'C1=CC(=CN=C1)C(=O)O', 'Baustein von NAD.'),
+ ('vitamin-b5', 'Vitamin B5', ['Pantothensäure'], 'vitamine', 988, 'CC(C)(CO)[C@@H](O)C(=O)NCCC(=O)O', 'Baustein von Coenzym A.'),
+ ('vitamin-b6', 'Vitamin B6', ['Pyridoxin'], 'vitamine', 1054, 'CC1=NC=C(C(=C1O)CO)CO', 'Wichtig für den Umbau der Aminosäuren.'),
+ ('biotin', 'Biotin', ['Vitamin B7'], 'vitamine', 171548, 'C1[C@H]2[C@@H]([C@@H](S1)CCCCC(=O)O)NC(=O)N2', 'Überträgt Kohlendioxid in Enzymen.'),
+ ('folsaeure', 'Folsäure', ['Folat'], 'vitamine', None, 'Nc1nc2ncc(CNc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)nc2c(=O)[nH]1', 'Nötig für neue DNA, besonders in der Schwangerschaft.'),
+ ('vitamin-a', 'Vitamin A', ['Retinol'], 'vitamine', 445354, 'CC(=C/CO)\\C=C\\C=C(C)\\C=C\\C1=C(C)CCCC1(C)C', 'Wichtig für das Sehen, die Haut und das Wachstum.'),
+ ('vitamin-d', 'Vitamin D3', ['Vitamin D', 'Cholecalciferol'], 'vitamine', 5280795, 'C[C@H](CCCC(C)C)[C@H]1CC[C@@H]\\2[C@@]1(CCC/C2=C\\C=C/3\\C[C@H](CCC3=C)O)C', 'Entsteht in der Haut durch Sonnenlicht, wichtig für die Knochen.'),
+ ('vitamin-e', 'Vitamin E', ['α-Tocopherol'], 'vitamine', 14985, 'CC(C)CCC[C@@H](C)CCC[C@@H](C)CCC[C@]1(C)CCC2=C(C)C(O)=C(C)C(C)=C2O1', 'Schützt die Fette der Zellwände.'),
+ ('vitamin-k', 'Vitamin K1', ['Vitamin K', 'Phyllochinon'], 'vitamine', 5284607, 'CC1=C(C(=O)C2=CC=CC=C2C1=O)C/C=C(\\C)/CCC[C@H](C)CCC[C@H](C)CCCC(C)C', 'Nötig für die Blutgerinnung.'),
+ ('adp', 'Adenosindiphosphat', ['ADP'], 'vitamine', 6022, 'C1=NC2=C(C(=N1)N)N=CN2[C@H]3[C@@H]([C@@H]([C@H](O3)COP(=O)(O)OP(=O)(O)O)O)O', 'ATP mit einer Phosphatgruppe weniger.'),
+ ('amp', 'Adenosinmonophosphat', ['AMP'], 'vitamine', 6083, 'C1=NC2=C(C(=N1)N)N=CN2[C@H]3[C@@H]([C@@H]([C@H](O3)COP(=O)(O)O)O)O', 'Mit nur einer Phosphatgruppe, ein Zeichen für Energiemangel.'),
+ ('gtp', 'Guanosintriphosphat', ['GTP'], 'vitamine', None, 'C1=NC2=C(N1[C@H]3[C@@H]([C@@H]([C@H](O3)COP(=O)(O)OP(=O)(O)OP(=O)(O)O)O)O)NC(=NC2=O)N', 'Energieträger wie ATP, wichtig bei Signalen und beim Eiweißbau.'),
+ ('nad', 'NAD+', ['Nicotinamid-adenin-dinukleotid'], 'vitamine', 925, 'NC(=O)c1ccc[n+](c1)[C@@H]1O[C@H](COP(=O)([O-])OP(=O)(O)OC[C@H]2O[C@@H](n3cnc4c(N)ncnc43)[C@H](O)[C@@H]2O)[C@@H](O)[C@H]1O', 'Nimmt beim Abbau von Nährstoffen Elektronen auf.'),
+ ('nadh', 'NADH', [], 'vitamine', None, 'NC(=O)C1=CN(C=CC1)[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]2O[C@@H](n3cnc4c(N)ncnc43)[C@H](O)[C@@H]2O)[C@@H](O)[C@H]1O', 'Beladenes NAD+, bringt Elektronen zur Atmungskette.'),
+ ('nadph', 'NADPH', [], 'vitamine', None, 'NC(=O)C1=CN(C=CC1)[C@@H]1O[C@H](COP(=O)(O)OP(=O)(O)OC[C@H]2O[C@@H](n3cnc4c(N)ncnc43)[C@H](OP(=O)(O)O)[C@@H]2O)[C@@H](O)[C@H]1O', 'Liefert Elektronen zum Aufbau, etwa von Fettsäuren.'),
+ ('fad', 'FAD', ['Flavin-adenin-dinukleotid'], 'vitamine', 643975, 'CC1=CC2=C(C=C1C)N(C[C@H](O)[C@H](O)[C@H](O)COP(O)(=O)OP(O)(=O)OC[C@H]3O[C@H]([C@H](O)[C@@H]3O)N4C=NC5=C4N=CN=C5N)C6=NC(=O)NC(=O)C6=N2', 'Elektronenüberträger aus Vitamin B2.'),
+ ('coenzym-a', 'Coenzym A', [], 'vitamine', 87642, 'CC(C)(COP(=O)(O)OP(=O)(O)OC[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=NC3=C(N=CN=C32)N)O)OP(=O)(O)O)[C@H](C(=O)NCCC(=O)NCCS)O', 'Träger für Fettsäuren und Essigsäurereste.'),
+ ('glutathion', 'Glutathion', [], 'vitamine', 124886, 'C(CC(=O)N[C@@H](CS)C(=O)NCC(=O)O)[C@@H](C(=O)O)N', 'Schützt die Zelle vor aggressiven Sauerstoffformen.'),
+ ('s-adenosylmethionin', 'S-Adenosylmethionin', ['SAM'], 'vitamine', 34755, 'C[S+](CC[C@@H](C(=O)[O-])N)C[C@@H]1[C@H]([C@H]([C@@H](O1)N2C=NC3=C2N=CN=C3N)O)O', 'Überträgt Methylgruppen.'),
+ ('ubichinon', 'Ubichinon', ['Coenzym Q10'], 'vitamine', 5281915, 'CC1=C(C(=O)C(=C(C1=O)OC)OC)C/C=C(\\C)/CC/C=C(\\C)/CC/C=C(\\C)/CC/C=C(\\C)/CC/C=C(\\C)/CC/C=C(\\C)/CC/C=C(\\C)/CC/C=C(\\C)/CC/C=C(\\C)/CCC=C(C)C', 'Schwimmt in der Membran und transportiert Elektronen in der Atmungskette.'),
+ ('camp', 'Zyklisches AMP', ['cAMP'], 'botenstoffe', 6076, 'C1[C@@H]2[C@H]([C@H]([C@@H](O2)N3C=NC4=C3N=CN=C4N)O)OP(=O)(O1)O', 'Botenstoff im Inneren der Zelle.'),
+ ('noradrenalin', 'Noradrenalin', [], 'botenstoffe', 439260, 'NC[C@H](O)c1ccc(O)c(O)c1', 'Botenstoff für Wachheit und Blutdruck.'),
+ ('melatonin', 'Melatonin', [], 'botenstoffe', 896, 'COc1ccc2[nH]cc(CCNC(C)=O)c2c1', 'Das Hormon der Nacht, macht müde.'),
+ ('gaba', 'GABA', ['γ-Aminobuttersäure'], 'botenstoffe', None, 'C(CC(=O)O)CN', 'Wichtigster bremsender Botenstoff im Gehirn.'),
+ ('histamin', 'Histamin', [], 'botenstoffe', 774, 'C1=C(NC=N1)CCN', 'Botenstoff bei Allergien und Entzündungen.'),
+ ('cortisol', 'Cortisol', ['Kortisol'], 'botenstoffe', 5754, 'C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2[C@H](C[C@]4([C@H]3CC[C@@]4(C(=O)CO)O)C)O', 'Stresshormon, hebt den Blutzucker.'),
+ ('thromboxan', 'Thromboxan', ['Thromboxan A2'], 'botenstoffe', 5280497, 'CCCCC[C@@H](/C=C/[C@@H]1[C@H]([C@@H]2C[C@@H](O2)O1)C/C=C\\CCCC(=O)O)O', 'Lässt Blutplättchen verklumpen.'),
 ]
 
-NAMEN = {'H': 'Wasserstoff', 'C': 'Kohlenstoff', 'N': 'Stickstoff', 'O': 'Sauerstoff', 'S': 'Schwefel', 'P': 'Phosphor', 'Cl': 'Chlor', 'Na': 'Natrium'}
+NAMEN = {'H': 'Wasserstoff', 'C': 'Kohlenstoff', 'N': 'Stickstoff', 'O': 'Sauerstoff', 'S': 'Schwefel', 'P': 'Phosphor', 'Cl': 'Chlor', 'Na': 'Natrium', 'Fe': 'Eisen'}
 # Farben wie im Chemieunterricht (CPK); r = Kugel im Kugel-Stab-Bild, voll = Van-der-Waals-Radius, beides in Ångström
 ELEMENTE = {'H': ('#f2f2f2', .25, 1.20), 'C': ('#555b66', .38, 1.70), 'N': ('#3d63dd', .37, 1.55), 'O': ('#e0412f', .36, 1.52),
-            'S': ('#e3c21c', .45, 1.80), 'P': ('#f08a24', .45, 1.80), 'Cl': ('#45b34a', .45, 1.75), 'Na': ('#9a5fd0', .50, 1.60)}
+            'S': ('#e3c21c', .45, 1.80), 'P': ('#f08a24', .45, 1.80), 'Cl': ('#45b34a', .45, 1.75), 'Na': ('#9a5fd0', .50, 1.60), 'Fe': ('#c96a2b', .55, 1.95)}
 
 
 def formel(elemente):
@@ -127,7 +197,8 @@ def ausrichten(p):
 def rechne(kennung, smiles):
     m = Chem.AddHs(Chem.MolFromSmiles(smiles))
     p = AllChem.ETKDGv3(); p.randomSeed = 7
-    n = 1 if m.GetNumAtoms() < 4 else 60
+    n = 1 if m.GetNumAtoms() < 4 else 60 if m.GetNumAtoms() < 90 else 8   # große Moleküle: weniger Versuche
+    if m.GetNumAtoms() >= 90: p.useRandomCoords = True
     ids = list(AllChem.EmbedMultipleConfs(m, n, p))
     assert ids, kennung
     if AllChem.MMFFHasAllMoleculeParams(m): r = AllChem.MMFFOptimizeMoleculeConfs(m, maxIters=2000)
@@ -137,6 +208,16 @@ def rechne(kennung, smiles):
     Chem.Kekulize(m, clearAromaticFlags=True)
     atome = [a.GetSymbol() for a in m.GetAtoms()]
     bind = [[b.GetBeginAtomIdx(), b.GetEndAtomIdx(), int(b.GetBondTypeAsDouble())] for b in m.GetBonds()]
+    if kennung == 'haem':   # gerechnet wird der Ring ohne Metall; dann ersetzt Eisen die zwei Wasserstoffe in der Mitte
+        ns = [i for i, e in enumerate(atome) if e == 'N']
+        weg = {j for a, b, _ in bind for i, j in ((a, b), (b, a)) if i in ns and atome[j] == 'H'}
+        assert len(ns) == 4 and len(weg) == 2
+        bleibt = [i for i in range(len(atome)) if i not in weg]
+        neu = {i: n for n, i in enumerate(bleibt)}
+        mitte = lage[ns].mean(0)
+        atome = [atome[i] for i in bleibt] + ['Fe']
+        bind = [[neu[a], neu[b], o] for a, b, o in bind if a in neu and b in neu] + [[neu[i], len(bleibt), 1] for i in ns]
+        lage = [lage[i] for i in bleibt] + [mitte]
     return atome, lage, bind
 
 
