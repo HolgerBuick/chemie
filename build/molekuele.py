@@ -10,7 +10,7 @@ from rdkit.Chem import AllChem, rdMolDescriptors
 ZIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'daten', 'molekuele.json')
 
 GRUPPEN = [('luft', 'Luft und Gase'), ('alltag', 'Küche und Haushalt'), ('brennstoffe', 'Brennstoffe'),
-           ('koerper', 'Im Körper'), ('wirkstoffe', 'Wirkstoffe'), ('kristalle', 'Kristalle')]
+           ('zucker', 'Zucker'), ('aminos', 'Aminosäuren'), ('koerper', 'Im Körper'), ('wirkstoffe', 'Wirkstoffe'), ('kristalle', 'Kristalle')]
 
 # Kennung, Name, weitere Namen, Gruppe, PubChem-Nummer (für MolView; nur geprüfte eintragen: zur Struktur passend bei PubChem oder Wikidata), SMILES, Text
 LISTE = [
@@ -31,7 +31,7 @@ LISTE = [
  ('ethanol', 'Ethanol', ['Alkohol', 'Trinkalkohol'], 'alltag', 702, 'CCO', 'Der Alkohol in Getränken. Entsteht beim Gären von Zucker.'),
  ('aceton', 'Aceton', ['Propanon'], 'alltag', 180, 'CC(=O)C', 'Lösungsmittel, etwa im Nagellackentferner.'),
  ('glycerin', 'Glycerin', ['Glycerol'], 'alltag', 753, 'OCC(O)CO', 'Süßlich und zäh. Steckt in Cremes und ist der Grundbaustein der Fette.'),
- ('saccharose', 'Haushaltszucker', ['Saccharose'], 'alltag', 5988, 'C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O', 'Ein Traubenzucker und ein Fruchtzucker, zu einem Molekül verbunden.'),
+ ('saccharose', 'Haushaltszucker', ['Saccharose'], 'zucker', 5988, 'C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O', 'Ein Traubenzucker und ein Fruchtzucker, zu einem Molekül verbunden.'),
  ('zitronensaeure', 'Zitronensäure', [], 'alltag', 311, 'OC(=O)CC(O)(C(=O)O)CC(=O)O', 'Macht Zitronen sauer. Kommt in jeder Zelle vor.'),
  ('vanillin', 'Vanillin', [], 'alltag', 1183, 'O=Cc1ccc(O)c(OC)c1', 'Der wichtigste Geschmacksstoff der Vanille.'),
  ('menthol', 'Menthol', [], 'alltag', 16666, 'CC(C)[C@@H]1CC[C@@H](C)C[C@H]1O', 'Aus Pfefferminze. Fühlt sich kühl an.'),
@@ -46,10 +46,10 @@ LISTE = [
  ('ethin', 'Ethin', ['Acetylen'], 'brennstoffe', 6326, 'C#C', 'Verbrennt sehr heiß, zum Schweißen.'),
  ('benzol', 'Benzol', [], 'brennstoffe', 241, 'c1ccccc1', 'Ein Ring aus sechs Kohlenstoffatomen.'),
  ('harnstoff', 'Harnstoff', [], 'koerper', 1176, 'C(=O)(N)N', 'So scheidet der Körper überschüssigen Stickstoff aus.'),
- ('glucose', 'Traubenzucker', ['Glucose'], 'koerper', 64689, 'OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O', 'Der wichtigste Brennstoff der Zellen. Im Blut gemessen als Blutzucker.'),
+ ('glucose', 'Traubenzucker', ['Glucose'], 'zucker', 64689, 'OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O', 'Der wichtigste Brennstoff der Zellen. Im Blut gemessen als Blutzucker.'),
  ('milchsaeure', 'Milchsäure', [], 'koerper', 107689, 'C[C@H](O)C(=O)O', 'Entsteht im Muskel bei starker Anstrengung und in Joghurt.'),
- ('glycin', 'Glycin', [], 'koerper', 750, 'NCC(=O)O', 'Die kleinste Aminosäure, ein Baustein der Eiweiße.'),
- ('alanin', 'Alanin', [], 'koerper', 5950, 'C[C@H](N)C(=O)O', 'Eine einfache Aminosäure, ein Baustein der Eiweiße.'),
+ ('glycin', 'Glycin', [], 'aminos', 750, 'NCC(=O)O', 'Die kleinste Aminosäure, ein Baustein der Eiweiße.'),
+ ('alanin', 'Alanin', [], 'aminos', 5950, 'C[C@H](N)C(=O)O', 'Eine einfache Aminosäure, ein Baustein der Eiweiße.'),
  ('adenin', 'Adenin', [], 'koerper', 190, 'Nc1ncnc2[nH]cnc12', 'Eine der vier Basen der DNA, der Buchstabe A.'),
  ('thymin', 'Thymin', [], 'koerper', 1135, 'Cc1c[nH]c(=O)[nH]c1=O', 'Eine der vier Basen der DNA, der Buchstabe T.'),
  ('guanin', 'Guanin', [], 'koerper', 135398634, 'Nc1nc2[nH]cnc2c(=O)[nH]1', 'Eine der vier Basen der DNA, der Buchstabe G.'),
@@ -68,6 +68,31 @@ LISTE = [
  ('paracetamol', 'Paracetamol', [], 'wirkstoffe', 1983, 'CC(=O)Nc1ccc(O)cc1', 'Gegen Schmerzen und Fieber. Zu viel davon schadet der Leber.'),
  ('ibuprofen', 'Ibuprofen', [], 'wirkstoffe', 39912, 'CC(C)Cc1ccc([C@H](C)C(=O)O)cc1', 'Gegen Schmerzen, Fieber und Entzündungen.'),
  ('penicillin', 'Penicillin G', ['Benzylpenicillin'], 'wirkstoffe', 5904, 'CC1(C)S[C@@H]2[C@H](NC(=O)Cc3ccccc3)C(=O)N2[C@H]1C(=O)O', 'Das erste Antibiotikum, aus einem Schimmelpilz.'),
+ ('fructose', 'Fruchtzucker', ['Fructose', 'Fruktose'], 'zucker', None, 'OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O', 'Süßester Zucker im Obst und Honig. Hier als Fünfring, so wie er im Haushaltszucker steckt.'),
+ ('galactose', 'Galactose', ['Galaktose', 'Schleimzucker'], 'zucker', None, 'OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O', 'Fast wie Traubenzucker, nur eine OH-Gruppe zeigt anders. Ein Teil des Milchzuckers.'),
+ ('mannose', 'Mannose', [], 'zucker', None, 'OC[C@H]1O[C@@H](O)[C@@H](O)[C@@H](O)[C@@H]1O', 'Ein Verwandter des Traubenzuckers, der in vielen Zuckerketten auf Eiweißen sitzt.'),
+ ('ribose', 'Ribose', [], 'zucker', None, 'OC[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O', 'Zucker mit fünf Kohlenstoffatomen, Teil von RNA und ATP.'),
+ ('desoxyribose', 'Desoxyribose', ['2-Desoxyribose'], 'zucker', None, 'OC[C@H]1O[C@@H](O)C[C@@H]1O', 'Ribose mit einem Sauerstoffatom weniger. Der Zucker in der DNA.'),
+ ('lactose', 'Milchzucker', ['Lactose', 'Laktose'], 'zucker', None, 'OC[C@H]1O[C@@H](O[C@@H]2[C@@H](CO)O[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@H]1O', 'Galactose und Traubenzucker, zu einem Molekül verbunden.'),
+ ('maltose', 'Malzzucker', ['Maltose'], 'zucker', None, 'OC[C@H]1O[C@H](O[C@@H]2[C@@H](CO)O[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O', 'Zwei Traubenzucker. Entsteht beim Abbau von Stärke.'),
+ ('valin', 'Valin', ['L-Valin'], 'aminos', None, 'N[C@@H](C(C)C)C(=O)O', 'Unpolar, mit verzweigter Seitenkette. Der Körper muss es mit der Nahrung bekommen.'),
+ ('leucin', 'Leucin', ['L-Leucin'], 'aminos', None, 'N[C@@H](CC(C)C)C(=O)O', 'Unpolar, verzweigt. Unentbehrlich und wichtig für den Muskelaufbau.'),
+ ('isoleucin', 'Isoleucin', ['L-Isoleucin'], 'aminos', None, 'N[C@H](C(=O)O)[C@@H](C)CC', 'Wie Leucin, nur anders verzweigt. Unentbehrlich.'),
+ ('prolin', 'Prolin', ['L-Prolin'], 'aminos', None, 'OC(=O)[C@@H]1CCCN1', 'Die Seitenkette bildet mit dem Stickstoff einen Ring. Häufig im Kollagen.'),
+ ('methionin', 'Methionin', ['L-Methionin'], 'aminos', None, 'N[C@@H](CCSC)C(=O)O', 'Enthält Schwefel. Mit ihr beginnt fast jedes neue Eiweiß. Unentbehrlich.'),
+ ('phenylalanin', 'Phenylalanin', ['L-Phenylalanin'], 'aminos', None, 'N[C@@H](Cc1ccccc1)C(=O)O', 'Trägt einen Benzolring. Unentbehrlich.'),
+ ('tryptophan', 'Tryptophan', ['L-Tryptophan'], 'aminos', None, 'N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O', 'Die größte Aminosäure. Daraus entsteht Serotonin. Unentbehrlich.'),
+ ('serin', 'Serin', ['L-Serin'], 'aminos', None, 'N[C@@H](CO)C(=O)O', 'Polar, mit einer OH-Gruppe an der Seitenkette.'),
+ ('threonin', 'Threonin', ['L-Threonin'], 'aminos', None, 'N[C@H](C(=O)O)[C@@H](C)O', 'Polar, mit OH-Gruppe. Unentbehrlich.'),
+ ('cystein', 'Cystein', ['L-Cystein'], 'aminos', None, 'N[C@@H](CS)C(=O)O', 'Enthält Schwefel. Zwei Cysteine können eine Disulfidbrücke bilden.'),
+ ('tyrosin', 'Tyrosin', ['L-Tyrosin'], 'aminos', None, 'N[C@@H](Cc1ccc(O)cc1)C(=O)O', 'Ausgangsstoff für Dopamin, Adrenalin und Schilddrüsenhormone.'),
+ ('asparagin', 'Asparagin', ['L-Asparagin'], 'aminos', None, 'N[C@@H](CC(N)=O)C(=O)O', 'Polar. Trägt in Eiweißen oft Zuckerketten.'),
+ ('glutamin', 'Glutamin', ['L-Glutamin'], 'aminos', None, 'N[C@@H](CCC(N)=O)C(=O)O', 'Die häufigste freie Aminosäure im Blut, ein Transporter für Stickstoff.'),
+ ('asparaginsaeure', 'Asparaginsäure', ['Aspartat', 'L-Asparaginsäure'], 'aminos', None, 'N[C@@H](CC(=O)O)C(=O)O', 'Sauer. Im Körper meist geladen, dann heißt sie Aspartat.'),
+ ('glutaminsaeure', 'Glutaminsäure', ['Glutamat', 'L-Glutaminsäure'], 'aminos', None, 'N[C@@H](CCC(=O)O)C(=O)O', 'Sauer. Als Glutamat ein Botenstoff im Gehirn und ein Geschmacksverstärker.'),
+ ('lysin', 'Lysin', ['L-Lysin'], 'aminos', None, 'N[C@@H](CCCCN)C(=O)O', 'Basisch, mit langer Seitenkette. Unentbehrlich.'),
+ ('arginin', 'Arginin', ['L-Arginin'], 'aminos', None, 'N[C@@H](CCCNC(=N)N)C(=O)O', 'Basisch. Daraus entsteht Stickstoffmonoxid.'),
+ ('histidin', 'Histidin', ['L-Histidin'], 'aminos', None, 'N[C@@H](Cc1c[nH]cn1)C(=O)O', 'Trägt einen Ring mit zwei Stickstoffatomen. Daraus entsteht Histamin.'),
 ]
 
 NAMEN = {'H': 'Wasserstoff', 'C': 'Kohlenstoff', 'N': 'Stickstoff', 'O': 'Sauerstoff', 'S': 'Schwefel', 'P': 'Phosphor', 'Cl': 'Chlor', 'Na': 'Natrium'}

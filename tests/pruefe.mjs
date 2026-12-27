@@ -44,7 +44,7 @@ pruefe('Ziehen dreht und wählt nichts', async p => {
   assert.notDeepEqual(await p.evaluate(() => chemie.szene.punkt(1)), vor); assert.equal(await p.evaluate(() => chemie.atom), null);
 });
 pruefe('Liste und Suche: Formel und Zweitname finden, Auswahl zeigt', async p => {
-  await p.goto(ADR); await da(p); await p.locator('#wahl').click(); assert.equal(await p.locator('#funde h3').count(), 6); assert.equal(await p.locator('#funde button').count(), await p.evaluate(() => chemie.daten.liste.length));
+  await p.goto(ADR); await da(p); await p.locator('#wahl').click(); assert.equal(await p.locator('#funde h3').count(), 8); assert.equal(await p.locator('#funde button').count(), await p.evaluate(() => chemie.daten.liste.length));
   await p.locator('#suche').fill('h2o'); assert.match(await p.locator('#funde button').first().textContent(), /^Wasser/);
   await p.locator('#suche').fill('traubenz'); await p.locator('#suche').press('Enter'); await titel(p, 'Traubenzucker'); assert(!await p.locator('#liste').isVisible());
   await p.locator('#wahl').click(); await p.locator('#suche').fill('xyzq'); await p.getByText('Nichts gefunden.').waitFor();
