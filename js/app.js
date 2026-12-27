@@ -46,7 +46,7 @@ function markiere(e) {
 function nachfuehren() {
   const id = daten.kennung(jetzt, atom);
   maleKarte();
-  $('#kasten').href = imBaukasten(id); $('#kasten').hidden = DRIN || !!jetzt.paket;
+  $('#kasten').href = imBaukasten(jetzt.paket ? '' : id); $('#kasten').hidden = DRIN;
   history.replaceState(history.state, '', '#s=' + id);
 }
 function zeige(v, nr = null) {

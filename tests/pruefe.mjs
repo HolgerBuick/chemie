@@ -94,7 +94,7 @@ pruefe('Internet: nur auf Knopfdruck suchen, holen, merken; der Baukasten erfäh
   let anfragen = 0; await netz(p); p.on('request', q => /wikidata|pubchem/.test(q.url()) && anfragen++);
   await p.goto(ADR); await da(p); await p.locator('#wahl').click(); await p.locator('#suche').fill('testwasser'); await p.getByText('Nichts gefunden.').waitFor(); assert.equal(anfragen, 0);
   await p.getByRole('button', { name:/im Internet suchen/ }).click(); await p.getByRole('button', { name:/Testwasser nur/ }).click(); await titel(p, 'Testwasser');
-  assert(p.url().endsWith('#s=pubchem/962')); assert.equal(await p.locator('#titelFormel').textContent(), 'H₂O'); assert(!await p.locator('#kasten').isVisible());
+  assert(p.url().endsWith('#s=pubchem/962')); assert.equal(await p.locator('#titelFormel').textContent(), 'H₂O'); assert.equal(await p.locator('#kasten').getAttribute('href'), 'https://holgerbuick.github.io/baukasten/?apps=chemie');
   await tippe(p, 0); await p.locator('#karte h1', { hasText:'Sauerstoffatom' }).waitFor();
   const vorher = anfragen; await p.unrouteAll(); await p.reload(); await da(p); await titel(p, 'Testwasser'); assert.equal(anfragen, vorher, 'gemerkt, kein neuer Abruf');
   await p.locator('#wahl').click(); assert.equal(await p.locator('#funde h3', { hasText:'Aus dem Internet' }).count(), 1);

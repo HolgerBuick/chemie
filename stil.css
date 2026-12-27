@@ -46,3 +46,7 @@ dialog::backdrop { background:#000a; }
 /* Klein eingebettet, etwa im Baukasten: Dort stehen die Texte daneben, hier zählt das Bild. */
 .klein-drin #karte, .klein-drin #arten { display:none; }
 .klein-drin button { min-height:36px; padding:4px 12px; }
+/* Der Knopf in den Baukasten sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
+.bk-knopf { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none; } .bk-knopf[hidden] { display:none; }
+.bk-knopf { border:1px solid var(--rand); background:var(--feld); color:inherit; pointer-events:auto; }
+.rechts { display:flex; gap:8px; }
