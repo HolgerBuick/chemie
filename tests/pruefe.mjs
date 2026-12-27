@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'; import assert from 'node:assert/str
 const { chromium } = createRequire(import.meta.url)('playwright');
 const WURZEL = new URL('..', import.meta.url), ADR = 'http://localhost:8821/chemie/', server = await starte(8821);
 const browser = await chromium.launch({ args:['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), pruefungen = [];
-const pruefe = (name, tu) => pruefungen.push({ name, tu });
+const pruefe = (name, tu, was = {}) => pruefungen.push({ name, tu, ...was });
 const da = p => p.waitForFunction(() => window.chemie);
 const titel = (p, t) => p.waitForFunction(t => document.querySelector('#titel').textContent === t, t, { timeout:5000 });
 const tippe = async (p, nr) => { const q = await p.evaluate(nr => chemie.szene.punkt(nr), nr); await p.mouse.click(q.x, q.y); };
@@ -22,7 +22,7 @@ pruefe('Daten: Kennungen, Bindungen, Gruppen; die alten Kennungen bleiben', asyn
 pruefe('Speicherliste in sw.js nennt nur vorhandene Dateien und alle Skripte', async () => {
   const liste = [...readFileSync(new URL('sw.js', WURZEL), 'utf8').split('DATEIEN = [')[1].split(']')[0].matchAll(/'([^']+)'/g)].map(m => m[1]);
   for (const f of liste) assert(f === './' || existsSync(new URL(f, WURZEL)), f);
-  for (const f of ['js/app.js', 'js/daten.js', 'js/szene.js', 'js/darstellungen.js', 'js/baukasten.js']) assert(liste.includes(f), f);
+  for (const f of ['js/app.js', 'js/daten.js', 'js/netz.js', 'js/szene.js', 'js/darstellungen.js', 'js/baukasten.js']) assert(liste.includes(f), f);
 });
 pruefe('Start: Koffein, keine Fehler, nichts ragt heraus, Molekül liegt in der freien Fläche', async p => {
   await p.goto(ADR); await da(p); await titel(p, 'Koffein');
@@ -83,12 +83,35 @@ pruefe('Ohne Netz nach dem ersten Besuch', async p => {
   await p.context().setOffline(true); await p.reload(); await da(p); await titel(p, 'Koffein'); assert(await p.evaluate(() => fetch('daten/molekuele.json').then(a => a.ok)));
 });
 
+// Die beiden Datenbanken werden nachgestellt
+const WASSER = '\n  -\n\n  3  2  0     0  0  0  0  0  0999 V2000\n    0.0000    0.0000    0.0000 O   0  0\n    0.2774    0.8929    0.2544 H   0  0\n    0.6068   -0.2383   -0.7169 H   0  0\n  1  2  1  0  0  0  0\n  1  3  1  0  0  0  0\nM  END\n';
+const antwort = (status, body, contentType = 'application/json') => ({ status, body, contentType, headers:{ 'access-control-allow-origin':'*' } });
+async function netz(p, pubchem = () => antwort(200, WASSER, 'chemical/x-mdl-sdfile')) {
+  await p.route('https://query.wikidata.org/**', r => r.fulfill(antwort(200, JSON.stringify({ results:{ bindings:[{ cid:{ value:'962' }, de:{ value:'Testwasser' }, d:{ value:'nur zum Prüfen' } }] } }))));
+  await p.route('https://pubchem.ncbi.nlm.nih.gov/**', r => r.fulfill(pubchem()));
+}
+pruefe('Internet: nur auf Knopfdruck suchen, holen, merken; der Baukasten erfährt nichts Fremdes', async p => {
+  let anfragen = 0; await netz(p); p.on('request', q => /wikidata|pubchem/.test(q.url()) && anfragen++);
+  await p.goto(ADR); await da(p); await p.locator('#wahl').click(); await p.locator('#suche').fill('testwasser'); await p.getByText('Nichts gefunden.').waitFor(); assert.equal(anfragen, 0);
+  await p.getByRole('button', { name:/im Internet suchen/ }).click(); await p.getByRole('button', { name:/Testwasser nur/ }).click(); await titel(p, 'Testwasser');
+  assert(p.url().endsWith('#s=pubchem/962')); assert.equal(await p.locator('#titelFormel').textContent(), 'H₂O'); assert(!await p.locator('#kasten').isVisible());
+  await tippe(p, 0); await p.locator('#karte h1', { hasText:'Sauerstoffatom' }).waitFor();
+  const vorher = anfragen; await p.unrouteAll(); await p.reload(); await da(p); await titel(p, 'Testwasser'); assert.equal(anfragen, vorher, 'gemerkt, kein neuer Abruf');
+  await p.locator('#wahl').click(); assert.equal(await p.locator('#funde h3', { hasText:'Aus dem Internet' }).count(), 1);
+});
+pruefe('Internet: Link allein genügt; ohne 3D-Form und bei Überlastung ein klarer Satz', async p => {
+  let status = 404; await netz(p, () => status === 200 ? antwort(200, WASSER, 'text/plain') : antwort(status, ''));
+  await p.goto(ADR + '#s=pubchem/962'); await da(p); await p.getByText('keine 3D-Form').waitFor(); await titel(p, 'Koffein');
+  status = 503; await p.evaluate(() => location.hash = '#s=pubchem/962.0'); await p.getByText('überlastet').waitFor({ timeout:8000 });
+  status = 200; await p.evaluate(() => location.hash = '#s=pubchem/962.1'); await titel(p, 'PubChem 962'); assert.equal(await p.evaluate(() => chemie.atom), 1);
+}, { fehlerErwartet:true });
+
 const nur = process.argv[2]; let fehler = 0, n = 0;
-for (const { name, tu } of pruefungen) {
+for (const { name, tu, fehlerErwartet } of pruefungen) {
   if (nur && !name.includes(nur)) continue; n++;
   const k = await browser.newContext({ viewport:{ width:390, height:780 }, hasTouch:false }), p = await k.newPage(), log = [];
   p.on('pageerror', e => log.push(e.message)); p.on('console', m => m.type() === 'error' && !/favicon/.test(m.text()) && log.push(m.text()));
-  try { await tu(p); assert.deepEqual(log, []); console.log('✓', name); } catch (e) { fehler++; console.log('✗', name, '\n ', e.message.split('\n').slice(0, 6).join('\n  '), log.join(' | ')); }
+  try { await tu(p); assert.deepEqual(fehlerErwartet ? log.filter(m => !/status of (404|503)/.test(m)) : log, []); console.log('✓', name); } catch (e) { fehler++; console.log('✗', name, '\n ', e.message.split('\n').slice(0, 6).join('\n  '), log.join(' | ')); }
   await k.close();
 }
 await browser.close(); server.close();

@@ -41,6 +41,8 @@ dialog::backdrop { background:#000a; }
 #funde button { width:100%; justify-content:space-between; margin-bottom:5px; border-radius:12px; text-align:left; }
 #funde button span { color:var(--leise); white-space:nowrap; }
 #funde button[aria-pressed=true] span { color:inherit; }
+#funde span.kurz { min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
+#funde button.suchen { justify-content:center; margin-top:10px; border-color:var(--akzent); }
 /* Klein eingebettet, etwa im Baukasten: Dort stehen die Texte daneben, hier zählt das Bild. */
 .klein-drin #karte, .klein-drin #arten { display:none; }
 .klein-drin button { min-height:36px; padding:4px 12px; }

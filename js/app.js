@@ -1,5 +1,6 @@
 // Bedienung: verbindet Daten, Ansicht und Adresse.
 import { lade } from './daten.js';
+import * as netz from './netz.js';
 import { Szene } from './szene.js';
 import { DARSTELLUNGEN } from './darstellungen.js';
 import { DRIN, sage, imBaukasten } from './baukasten.js';
@@ -45,7 +46,7 @@ function markiere(e) {
 function nachfuehren() {
   const id = daten.kennung(jetzt, atom);
   maleKarte();
-  $('#kasten').href = imBaukasten(id); $('#kasten').hidden = DRIN;
+  $('#kasten').href = imBaukasten(id); $('#kasten').hidden = DRIN || !!jetzt.paket;
   history.replaceState(history.state, '', '#s=' + id);
 }
 function zeige(v, nr = null) {
@@ -54,18 +55,34 @@ function zeige(v, nr = null) {
   nachfuehren();   // erst die Karte, damit die Ansicht ihre Höhe kennt
   if (neu) szene.zeige(v, daten.elemente, art);
   szene.hebe(nr === null ? [] : [nr]);
-  merke.schreib('zuletzt', v.id);
+  if (!v.paket) merke.schreib('zuletzt', v.id);
 }
-// Von der Person gewählt: die umgebende Seite erfährt es
-function waehleAtom(nr) { zeige(jetzt, nr); sage('gewaehlt', { id:daten.kennung(jetzt, nr) }); }
-function waehle(v) { zeige(v); sage('gewaehlt', { id:daten.kennung(v) }); }
+// Von der Person gewählt: die umgebende Seite erfährt es. Funde aus dem Internet kennt sie nicht, die bleiben hier.
+const erzaehle = () => jetzt.paket || sage('gewaehlt', { id:daten.kennung(jetzt, atom) });
+function waehleAtom(nr) { zeige(jetzt, nr); erzaehle(); }
+function waehle(v) { wunsch++; zeige(v.paket ? daten.nimm(v) : v); erzaehle(); }
+
+// ---------- Aus dem Internet ----------
+let wunsch = 0;   // Nur die zuletzt gewünschte Antwort gilt
+async function ausDemNetz(cid, name, nr = null, selbst = false) {
+  const meiner = ++wunsch; melde('Wird aus dem Internet geholt …', 60000);
+  try {
+    const v = daten.nimm(await netz.lade(cid, name)); if (meiner !== wunsch) return;
+    melde(''); zeige(v, v.atome[nr] ? nr : null);
+  } catch (f) {
+    if (meiner !== wunsch) return;
+    melde(f.message, 7000); if (!jetzt) zeige(daten.finde(ANFANG).v);
+  }
+}
 
 // Von außen angesteuert: #s=molekuele/wasser oder ein einzelnes Atom. Löst nie „gewaehlt“ aus.
 function vonAdresse() {
   let roh = location.hash.match(/^#s=(.+)$/)?.[1] ?? '';
   try { roh = decodeURIComponent(roh); } catch {}
   const t = daten.finde(roh);
-  if (t) return zeige(t.v, t.atom);
+  if (t) { wunsch++; return zeige(t.v, t.atom); }
+  const fern = roh.match(/^pubchem\/(\d+)(?:\.(\d+))?$/);
+  if (fern) return ausDemNetz(fern[1], undefined, fern[2] === undefined ? null : +fern[2]);
   if (roh) melde('Dazu gibt es hier noch nichts.');
   if (!jetzt) zeige(daten.nach.get(!DRIN && merke.lies('zuletzt')) ?? daten.finde(ANFANG).v);
 }
@@ -81,9 +98,25 @@ function maleArten() {
 // ---------- Liste und Menü ----------
 function maleListe() {
   const text = $('#suche').value.trim(), l = daten.suche(text);
-  const knopf = v => el('button', { type:'button', ...v === jetzt && { 'aria-pressed':'true' }, onclick:() => { $('#liste').close(); waehle(v); } }, v.name, el('span', {}, v.formel));
-  $('#funde').replaceChildren(...!l.length ? [el('p', { class:'leise' }, 'Nichts gefunden.')] : text ? [el('h3', {}, `${l.length} gefunden`), ...l.map(knopf)]
-    : daten.gruppen.flatMap(g => [el('h3', {}, g.name), ...l.filter(v => v.gruppe === g.id).map(knopf)]));
+  const knopf = v => el('button', { type:'button', ...jetzt && daten.kennung(v) === daten.kennung(jetzt) && { 'aria-pressed':'true' }, onclick:() => { $('#liste').close(); waehle(v); } }, v.name, el('span', {}, v.formel));
+  const t = text.toLowerCase(), frueher = netz.funde().filter(v => !text || v.name.toLowerCase().includes(t));
+  const teil = frueher.length ? [el('h3', {}, 'Aus dem Internet'), ...frueher.map(knopf)] : [];
+  $('#funde').replaceChildren(...!text ? [...daten.gruppen.flatMap(g => [el('h3', {}, g.name), ...l.filter(v => v.gruppe === g.id).map(knopf)]), ...teil]
+    : [...l.length ? [el('h3', {}, `${l.length} gefunden`), ...l.map(knopf)] : [el('p', { class:'leise' }, 'Nichts gefunden.')], ...teil, ...text.length < 3 ? [] : [netzsuche(text)]]);
+}
+/** Knopf unter den eigenen Treffern; erst ein Druck darauf schickt den Namen ins Internet */
+function netzsuche(text) {
+  const feld = el('div', { id:'netz' });
+  const los = el('button', { type:'button', class:'suchen', onclick:async () => {
+    feld.replaceChildren(el('p', { class:'leise', role:'status' }, 'Suche läuft …'));
+    try {
+      const treffer = await netz.suche(text);
+      feld.replaceChildren(el('h3', {}, treffer.length ? 'Im Internet gefunden' : 'Auch im Internet nichts gefunden.'),
+        ...treffer.map(f => el('button', { type:'button', onclick:() => { $('#liste').close(); ausDemNetz(f.cid, f.name); } }, f.name, el('span', { class:'kurz' }, f.text))));
+    } catch (f) { feld.replaceChildren(el('p', { class:'leise' }, f.message), los); }
+  } }, `🌐 „${text}“ im Internet suchen`);
+  feld.append(los);
+  return feld;
 }
 // Braucht ein Fenster mehr Höhe, als der Rahmen hat, bittet die Seite um den ganzen Bildschirm
 function oeffne(d) { if (kleinDrin()) sage('platz', { ganz:true }); d.showModal(); }
