@@ -16,7 +16,7 @@ Alles veröffentlicht und live nachgesehen (26.12.2026):
 - Meldungen (Baukasten `VERTRAG.md`, „Fremde Seiten“): `bereit`, `gewaehlt {id}`, `platz {ganz}`, `offline {fertig,gesamt}` oder `{fehler:true}`.
 - Kennungen nie umbenennen, Reihenfolge der Atome nie ändern.
 - Der Baukasten liest `daten/molekuele.json` (dort `inhalte/bau.py`, Repositories nebeneinander). Nach neuen Verbindungen `bau.py` im Baukasten laufen lassen.
-- „Im Baukasten öffnen“ führt nach `https://holgerbuick.github.io/baukasten/?app=chemie#<kennung>`.
+- „Im Baukasten öffnen“ führt nach `https://holgerbuick.github.io/baukasten/?apps=chemie#<kennung>` (`apps=`, nicht `app=`: `app=chemie` ist dort das Beispiel mit allen Werkzeugen).
 
 ## Ideen
 - Moleküle mit dem Körper verknüpfen (z. B. Harnstoff → Niere) über die Querverweise im Baukasten.

@@ -76,7 +76,7 @@ pruefe('Im Rahmen: bereit, folgt der Adresse ohne Neuladen, meldet Angetipptes',
 });
 pruefe('Allein: Knopf „Im Baukasten öffnen“', async p => {
   await p.goto(ADR + '#s=molekuele/ethanol'); await da(p);
-  assert.equal(await p.getByRole('link', { name:/Im Baukasten/ }).getAttribute('href'), 'https://holgerbuick.github.io/baukasten/?app=chemie#molekuele/ethanol');
+  assert.equal(await p.getByRole('link', { name:/Im Baukasten/ }).getAttribute('href'), 'https://holgerbuick.github.io/baukasten/?apps=chemie#molekuele/ethanol');
 });
 pruefe('Ohne Netz nach dem ersten Besuch', async p => {
   await p.goto(ADR); await da(p); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
