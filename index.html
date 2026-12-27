@@ -8,6 +8,7 @@
 <title>Chemie · Moleküle in 3D</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="bilder/icon-192.png">
+<script src="aussehen.js"></script>
 <link rel="stylesheet" href="stil.css">
 <script type="importmap">{ "imports":{ "three":"./lib/three.module.min.js" } }</script>
 </head>
@@ -35,6 +36,7 @@
 <dialog id="menue" aria-label="Menü">
   <div class="kopf"><h2>Chemie</h2><button type="button" data-zu>Schließen</button></div>
   <div class="reihe"><button type="button" id="installieren">Als App installieren</button><button type="button" id="teilen">Teilen</button></div>
+  <div class="reihe aussehen" role="group" aria-label="Hell oder dunkel"><button type="button" data-aussehen="dunkel">Dunkel</button><button type="button" data-aussehen="hell">Hell</button><button type="button" data-aussehen="auto">Wie Handy</button></div>
   <p>Ziehen dreht das Molekül, zwei Finger (oder das Mausrad) vergrößern und verschieben. Ein Atom antippen zeigt, was es ist und woran es hängt.</p>
   <p>Die Formen sind gerechnete Näherungen (mit <a href="https://www.rdkit.org/">RDKit</a>), bei sehr kleinen Molekülen gemessene Werte. Echte Moleküle bewegen sich und haben oft mehrere Formen. Kristalle sind kleine Ausschnitte.</p>
   <p>Fehlt ein Stoff, sucht ein Knopf unter der Suche im Internet: Der Name geht an <a href="https://www.wikidata.org/">Wikidata</a>, die 3D-Form kommt von <a href="https://pubchem.ncbi.nlm.nih.gov/">PubChem</a>.</p>
