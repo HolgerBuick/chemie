@@ -31,12 +31,12 @@
 <p id="laden">Wird geladen …</p>
 
 <dialog id="liste" aria-label="Verbindung wählen">
-  <div class="kopf"><input id="suche" type="search" placeholder="Name oder Formel, z. B. H2O" autocomplete="off" aria-label="Verbindung suchen"><button type="button" data-zu>Schließen</button></div>
+  <div class="kopf"><input id="suche" type="search" placeholder="Name oder Formel, z. B. H2O" autocomplete="off" aria-label="Verbindung suchen"><button type="button" class="hb-zu" data-zu aria-label="Schließen">✕</button></div>
   <div id="funde"></div>
 </dialog>
 
 <dialog id="menue" aria-label="Menü">
-  <div class="kopf"><h2>Chemie</h2><button type="button" data-zu aria-label="Schließen">✕</button></div>
+  <div class="kopf"><h2>Chemie</h2><button type="button" class="hb-zu" data-zu aria-label="Schließen">✕</button></div>
   <hb-menue name="Chemie 3D"></hb-menue>
   <p>Ziehen dreht das Molekül, zwei Finger (oder das Mausrad) vergrößern und verschieben. Ein Atom antippen zeigt, was es ist und woran es hängt.</p>
   <p>Die Formen sind gerechnete Näherungen (mit <a href="https://www.rdkit.org/">RDKit</a>), bei sehr kleinen Molekülen gemessene Werte. Echte Moleküle bewegen sich und haben oft mehrere Formen. Kristalle sind kleine Ausschnitte.</p>
