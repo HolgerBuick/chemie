@@ -43,16 +43,18 @@ function markiere(e) {
   szene.hebe(markiert ? jetzt.atome.flatMap(([x], i) => x === markiert ? [i] : []) : []); maleKarte();
 }
 /** Zeigt, was jetzt gilt, in Kopf, Karte und Adresse. */
-function nachfuehren() {
+function nachfuehren(neu = false) {
   const id = daten.kennung(jetzt, atom);
   maleKarte();
   $('#kasten').href = imBaukasten(jetzt.paket ? '' : id); $('#kasten').hidden = DRIN;
-  history.replaceState(history.state, '', '#s=' + id);
+  // Allein gilt: ein anderes Molekül ist ein Schritt, zurück geht es mit der Zurück-Taste (im Baukasten führt der die Schritte)
+  if (neu && !DRIN && location.hash.startsWith('#s=') && location.hash !== '#s=' + id) history.pushState(null, '', '#s=' + id);
+  else history.replaceState(history.state, '', '#s=' + id);
 }
 function zeige(v, nr = null) {
   const neu = v !== jetzt; jetzt = v; atom = nr; markiert = null;
   $('#titel').textContent = v.name; $('#titelFormel').textContent = v.formel; document.title = v.name + ' · Chemie';
-  nachfuehren();   // erst die Karte, damit die Ansicht ihre Höhe kennt
+  nachfuehren(neu);   // erst die Karte, damit die Ansicht ihre Höhe kennt
   if (neu) szene.zeige(v, daten.elemente, art);
   szene.hebe(nr === null ? [] : [nr]);
   if (!v.paket) merke.schreib('zuletzt', v.id);
