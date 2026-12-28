@@ -9,9 +9,11 @@ button, .knopf, input { font:inherit; color:inherit; }
 button, .knopf { min-height:44px; padding:8px 14px; border:1px solid var(--rand); border-radius:99px; background:var(--feld); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
 button[aria-pressed=true] { background:var(--akzent); border-color:var(--akzent); color:var(--auf-akzent); }
 :focus-visible { outline:3px solid var(--akzent); outline-offset:2px; }
-header { position:fixed; top:0; left:0; right:0; display:flex; justify-content:space-between; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px 0; pointer-events:none; }
+header { position:fixed; top:0; left:0; right:0; display:flex; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px 0; pointer-events:none; }
 header button { pointer-events:auto; }
-#wahl { min-width:0; }
+#wahl { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+header .hb-name { pointer-events:auto; }
+@media (max-width:420px) { #titelFormel { display:none; } }
 #titel { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:17px; }
 #titelFormel { color:var(--leise); white-space:nowrap; }
 #wahl i { font-style:normal; color:var(--akzent); }
@@ -49,7 +51,7 @@ dialog::backdrop { background:#000a; }
 /* Der Knopf in den Baukasten sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
 .bk-knopf { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none; } .bk-knopf[hidden] { display:none; }
 .bk-knopf { border:1px solid var(--rand); background:var(--feld); color:inherit; pointer-events:auto; }
-.rechts { display:flex; gap:8px; }
+.rechts { display:flex; gap:8px; margin-left:auto; }
 /* Hell oder dunkel: aussehen.js */
 html[data-theme=light] { color-scheme:light; --text:#1b2234; --leise:#545f78; --feld:#ffffffee; --rand:#c6cfe2; --akzent:#0f766e; --auf-akzent:#fff; --blatt:#f6f8fd; --grund:#fff; }
 html[data-theme=light] body { background:radial-gradient(120% 90% at 50% 35%, #eef1f8, #c3cde2 80%); }
