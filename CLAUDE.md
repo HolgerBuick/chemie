@@ -8,6 +8,7 @@
 
 ## Git
 - Direkt auf `main` committen und pushen, keine Zweige, kein Pull Request, nie Force-Push; vorher `git pull --rebase origin main`.
+- Dauerhafte Erlaubnis des Besitzers: immer direkt auf `main` committen und pushen, ohne Rückfrage, auch wenn eine Cloud-Sitzung einen `claude/…`-Zweig vorgibt. Diesen nicht verwenden und nicht hochschieben.
 - Nur Getestetes veröffentlichen. Das gilt auch für Änderungen in `baukasten` und `home`.
 
 ## Gehört zum Baukasten
