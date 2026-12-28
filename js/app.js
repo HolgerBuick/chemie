@@ -130,20 +130,6 @@ $('#suche').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#
 $('#mehr').onclick = () => oeffne($('#menue'));
 
 const ADRESSE = 'https://holgerbuick.github.io/chemie/';
-$('#teilen').onclick = async () => {
-  const url = ADRESSE + location.hash;
-  try {
-    if (navigator.share) await navigator.share({ title:jetzt.name + ' in 3D', url });
-    else { await navigator.clipboard.writeText(url); $('#menue').close(); melde('Link kopiert'); }
-  } catch (f) { if (f.name !== 'AbortError') { $('#menue').close(); melde(url, 8000); } }
-};
-let angebot;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); angebot = e; });
-$('#installieren').onclick = async () => {
-  if (angebot) { angebot.prompt(); await angebot.userChoice; angebot = null; return; }
-  $('#menue').close(); melde(/iphone|ipad/i.test(navigator.userAgent) ? 'Unten auf „Teilen“ tippen, dann „Zum Home-Bildschirm“.' : 'Im Menü des Browsers „App installieren“ wählen.', 6000);
-};
-if (DRIN) $('#installieren').hidden = true;
 
 // ---------- Ohne Netz ----------
 // sw.js speichert alles beim ersten Besuch; die umgebende Seite erfährt, ob es geklappt hat.
