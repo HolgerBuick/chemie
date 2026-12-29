@@ -163,6 +163,38 @@ LISTE = [
  ('histamin', 'Histamin', [], 'botenstoffe', 774, 'C1=C(NC=N1)CCN', 'Botenstoff bei Allergien und Entzündungen.'),
  ('cortisol', 'Cortisol', ['Kortisol'], 'botenstoffe', 5754, 'C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2[C@H](C[C@]4([C@H]3CC[C@@]4(C(=O)CO)O)C)O', 'Stresshormon, hebt den Blutzucker.'),
  ('thromboxan', 'Thromboxan', ['Thromboxan A2'], 'botenstoffe', 5280497, 'CCCCC[C@@H](/C=C/[C@@H]1[C@H]([C@@H]2C[C@@H](O2)O1)C/C=C\\CCCC(=O)O)O', 'Lässt Blutplättchen verklumpen.'),
+ ('ameisensaeure', 'Ameisensäure', ['Methansäure'], 'alltag', None, 'OC=O', 'Brennt auf der Haut: Ameisen und Brennnesseln nutzen sie.'),
+ ('oxalsaeure', 'Oxalsäure', [], 'alltag', None, 'OC(=O)C(=O)O', 'Steckt in Rhabarber und Spinat.'),
+ ('weinsaeure', 'Weinsäure', [], 'alltag', None, 'OC(=O)[C@H](O)[C@@H](O)C(=O)O', 'Säure der Weintrauben, auch in Backpulver.'),
+ ('isopropanol', 'Isopropanol', ['2-Propanol'], 'alltag', None, 'CC(C)O', 'Alkohol zum Desinfizieren und Reinigen.'),
+ ('limonen', 'Limonen', [], 'alltag', None, 'CC(=C)[C@@H]1CCC(C)=CC1', 'Duft von Orangen- und Zitronenschalen.'),
+ ('theobromin', 'Theobromin', [], 'alltag', None, 'Cn1cnc2c1c(=O)[nH]c(=O)n2C', 'Der anregende Stoff im Kakao, ein Verwandter des Koffeins.'),
+ ('xylit', 'Xylit', ['Birkenzucker'], 'alltag', None, 'OC[C@H](O)[C@@H](O)[C@H](O)CO', 'Zuckeraustauschstoff, etwa in Kaugummi. Für Hunde giftig.'),
+ ('sorbit', 'Sorbit', ['Sorbitol'], 'alltag', None, 'OC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO', 'Zuckeraustauschstoff, kommt auch in Obst vor.'),
+ ('aspartam', 'Aspartam', [], 'alltag', None, 'COC(=O)[C@H](Cc1ccccc1)NC(=O)[C@@H](N)CC(=O)O', 'Süßstoff, viel süßer als Zucker.'),
+ ('saccharin', 'Saccharin', [], 'alltag', None, 'O=C1NS(=O)(=O)c2ccccc21', 'Der älteste künstliche Süßstoff.'),
+ ('beta-carotin', 'Beta-Carotin', ['β-Carotin'], 'alltag', None, 'CC1=C(C(C)(C)CCC1)/C=C/C(C)=C/C=C/C(C)=C/C=C/C=C(C)/C=C/C=C(C)/C=C/C1=C(C)CCCC1(C)C', 'Macht Karotten orange. Der Körper baut daraus Vitamin A.'),
+ ('toluol', 'Toluol', ['Methylbenzol'], 'brennstoffe', None, 'Cc1ccccc1', 'Lösungsmittel, auch in Benzin.'),
+ ('cyclohexan', 'Cyclohexan', [], 'brennstoffe', None, 'C1CCCCC1', 'Ring aus sechs Kohlenstoffatomen, geknickt wie ein Sessel.'),
+ ('schwefelwasserstoff', 'Schwefelwasserstoff', [], 'luft', None, 'S', 'Riecht nach faulen Eiern. Sehr giftig.'),
+ ('schwefelsaeure', 'Schwefelsäure', [], 'alltag', None, 'OS(=O)(=O)O', 'Starke Säure, steckt in Autobatterien.'),
+ ('salpetersaeure', 'Salpetersäure', [], 'alltag', None, 'O[N+](=O)[O-]', 'Starke Säure, Ausgangsstoff für Dünger.'),
+ ('phosphorsaeure', 'Phosphorsäure', [], 'alltag', None, 'OP(=O)(O)O', 'Säuert Cola. Ihre Reste halten die DNA zusammen.'),
+ ('kohlensaeure', 'Kohlensäure', [], 'alltag', None, 'OC(=O)O', 'Entsteht, wenn sich Kohlendioxid in Wasser löst.'),
+ ('oelsaeure', 'Ölsäure', [], 'koerper', None, 'CCCCCCCC/C=C\\CCCCCCCC(=O)O', 'Häufige Fettsäure, etwa in Olivenöl.'),
+ ('linolsaeure', 'Linolsäure', [], 'koerper', None, 'CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O', 'Lebensnotwendige Fettsäure aus Pflanzenölen.'),
+ ('progesteron', 'Progesteron', [], 'botenstoffe', None, 'CC(=O)[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3CC[C@]12C', 'Hormon, wichtig für die Schwangerschaft.'),
+ ('acetylcholin', 'Acetylcholin', [], 'botenstoffe', None, 'CC(=O)OCC[N+](C)(C)C', 'Botenstoff, mit dem Nerven Muskeln ansteuern.'),
+ ('salicylsaeure', 'Salicylsäure', [], 'wirkstoffe', None, 'OC(=O)c1ccccc1O', 'Aus Weidenrinde. Vorläufer von Aspirin.'),
+ ('morphin', 'Morphin', ['Morphium'], 'wirkstoffe', None, 'CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5', 'Starkes Schmerzmittel aus dem Schlafmohn.'),
+ ('codein', 'Codein', [], 'wirkstoffe', None, 'CN1CC[C@]23c4c5ccc(OC)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5', 'Hustenstiller, mit Morphin verwandt.'),
+ ('amoxicillin', 'Amoxicillin', [], 'wirkstoffe', None, 'CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O', 'Häufig verschriebenes Antibiotikum aus der Penicillin-Familie.'),
+ ('metformin', 'Metformin', [], 'wirkstoffe', None, 'CN(C)C(=N)NC(=N)N', 'Wichtigstes Tablettenmittel bei Typ-2-Diabetes.'),
+ ('diclofenac', 'Diclofenac', [], 'wirkstoffe', None, 'OC(=O)Cc1ccccc1Nc1c(Cl)cccc1Cl', 'Gegen Schmerzen und Entzündungen.'),
+ ('lidocain', 'Lidocain', [], 'wirkstoffe', None, 'CCN(CC)CC(=O)Nc1c(C)cccc1C', 'Örtliches Betäubungsmittel, etwa beim Zahnarzt.'),
+ ('salbutamol', 'Salbutamol', [], 'wirkstoffe', None, 'CC(C)(C)NCC(O)c1ccc(O)c(CO)c1', 'Asthmaspray: weitet die Bronchien.'),
+ ('chinin', 'Chinin', [], 'wirkstoffe', None, 'COc1ccc2nccc([C@H](O)[C@@H]3C[C@@H]4CCN3C[C@@H]4C=C)c2c1', 'Altes Malariamittel, macht Tonic Water bitter.'),
+ ('atropin', 'Atropin', [], 'wirkstoffe', None, 'CN1[C@@H]2CC[C@H]1CC(OC(=O)C(CO)c1ccccc1)C2', 'Aus der Tollkirsche. Weitet die Pupillen.'),
 ]
 
 NAMEN = {'H': 'Wasserstoff', 'C': 'Kohlenstoff', 'N': 'Stickstoff', 'O': 'Sauerstoff', 'S': 'Schwefel', 'P': 'Phosphor', 'Cl': 'Chlor', 'Na': 'Natrium', 'Fe': 'Eisen', 'Co': 'Kobalt'}
@@ -239,6 +271,21 @@ GEMESSEN = {
 def gitter(art):
     """Ausschnitte aus Kristallen. Die Atome sind von Hand geordnet, nicht gerechnet."""
     a, atome, lage, bind = 0, [], [], []
+    if art == 'buckminsterfulleren':   # abgestumpftes Ikosaeder; die 30 Kanten zwischen zwei Sechsecken sind Doppelbindungen
+        g = (1 + 5 ** .5) / 2
+        punkte = set()
+        for x, y, z in [(0, 1, 3 * g), (1, 2 + g, 2 * g), (g, 2, 2 * g + 1)]:
+            for v in [(sx * x, sy * y, sz * z) for sx in (1, -1) for sy in (1, -1) for sz in (1, -1)]:
+                for k in range(3): punkte.add(tuple(round(c, 6) + 0.0 for c in v[k:] + v[:k]))
+        roh = sorted(punkte)
+        paare = [(i, j) for i in range(60) for j in range(i + 1, 60) if abs(math.dist(roh[i], roh[j]) - 2) < .01]
+        nachbarn = [{j for p in paare for j in p if i in p and j != i} for i in range(60)]
+        def im_fuenfring(i, j):
+            return any(nachbarn[c] & nachbarn[d] for c in nachbarn[i] - {j} for d in nachbarn[j] - {i})
+        assert len(roh) == 60 and len(paare) == 90
+        bind = [[i, j, 1 if im_fuenfring(i, j) else 2] for i, j in paare]
+        assert sum(o == 2 for _, _, o in bind) == 30
+        return ['C'] * 60, [tuple(c * .71 for c in q) for q in roh], bind
     if art == 'kochsalz':
         for x in range(3):
             for y in range(3):
@@ -296,6 +343,7 @@ KRISTALLE = [
  ('kochsalz', 'Kochsalz', ['Natriumchlorid', 'Salz'], None, 'NaCl', 'Ein Ausschnitt aus dem Kristall: Natrium und Chlor wechseln sich ab. Die Stäbe zeigen nur, wer neben wem sitzt.'),
  ('diamant', 'Diamant', [], None, 'C', 'Jedes Kohlenstoffatom hält vier Nachbarn. Darum ist Diamant so hart. Ein kleiner Ausschnitt.'),
  ('graphit', 'Graphit', [], None, 'C', 'Schichten aus Sechsecken, die leicht übereinander gleiten. Darum schreibt ein Bleistift. Ein kleiner Ausschnitt.'),
+ ('buckminsterfulleren', 'Fußballmolekül', ['Buckminsterfulleren', 'C60'], None, 'C₆₀', '60 Kohlenstoffatome in Fünfecken und Sechsecken, wie die Flicken eines Fußballs.'),
 ]
 
 
