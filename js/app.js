@@ -99,22 +99,29 @@ function maleArten() {
 
 // ---------- Liste und Menü ----------
 function maleListe() {
-  const text = $('#suche').value.trim(), l = daten.suche(text);
+  const roh = $('#suche').value.trim(), text = roh.length < 2 ? '' : roh, l = text ? daten.suche(text).map(f => f.ding) : daten.liste;
   const knopf = v => el('button', { type:'button', ...jetzt && daten.kennung(v) === daten.kennung(jetzt) && { 'aria-pressed':'true' }, onclick:() => { $('#liste').close(); waehle(v); } }, v.name, el('span', {}, v.formel));
-  const t = text.toLowerCase(), frueher = netz.funde().filter(v => !text || v.name.toLowerCase().includes(t));
-  const teil = frueher.length ? [el('h3', {}, 'Aus dem Internet'), ...frueher.map(knopf)] : [];
+  const frueher = ausNetz(text), teil = frueher.length ? [el('h3', {}, 'Aus dem Internet'), ...frueher.map(knopf)] : [];
   $('#funde').replaceChildren(...!text ? [...daten.gruppen.flatMap(g => [el('h3', {}, g.name), ...l.filter(v => v.gruppe === g.id).map(knopf)]), ...teil]
     : [...l.length ? [el('h3', {}, `${l.length} gefunden`), ...l.map(knopf)] : [el('p', { class:'leise' }, 'Nichts gefunden.')], ...teil, ...text.length < 3 ? [] : [netzsuche(text)]]);
 }
+/** Was früher aus dem Internet geholt wurde. Der Baukasten kennt es nicht und erfährt es nicht. */
+const ausNetz = text => netz.funde().filter(v => !text || v.name.toLowerCase().includes(text.toLowerCase()));
+// Suche (Lupe oben: menue.js, im Baukasten fragt dessen Suchfeld dasselbe)
+window.hbSuche = text => Object.assign(daten ? daten.suche(text).map(({ ding:v, guete, auch }) => ({ name:v.name, text:v.formel, id:daten.kennung(v), guete, auch, tu:() => { schliesseListe(); waehle(v); } })).concat(daten.atome(text, { malus:() => 1 }).map(({ ding:a, guete }) => ({ name:`${a.name} (${a.v.name})`, text:a.v.formel, id:daten.kennung(a.v, a.atom), guete, tu:() => { schliesseListe(); wunsch++; zeige(a.v, a.atom); erzaehle(); } })))
+  .sort((a, b) => a.guete - b.guete) : [], { laedt:!daten });
+window.hbSuche.alles = true;
+window.hbSuche.mehr = (text, zu) => el('div', {}, ...ausNetz(text).map(v => el('button', { type:'button', class:'hb-fund', onclick:() => { zu(); waehle(v); } }, v.name, el('small', {}, 'Aus dem Internet'))), text.length > 2 && daten && netzsuche(text, zu));
+const schliesseListe = () => $('#liste').open && $('#liste').close();
 /** Knopf unter den eigenen Treffern; erst ein Druck darauf schickt den Namen ins Internet */
-function netzsuche(text) {
-  const feld = el('div', { id:'netz' });
+function netzsuche(text, zu = schliesseListe) {
+  const feld = el('div', { class:'netz' });
   const los = el('button', { type:'button', class:'suchen', onclick:async () => {
     feld.replaceChildren(el('p', { class:'leise', role:'status' }, 'Suche läuft …'));
     try {
       const treffer = await netz.suche(text);
       feld.replaceChildren(el('h3', {}, treffer.length ? 'Im Internet gefunden' : 'Auch im Internet nichts gefunden.'),
-        ...treffer.map(f => el('button', { type:'button', onclick:() => { $('#liste').close(); ausDemNetz(f.cid, f.name); } }, f.name, el('span', { class:'kurz' }, f.text))));
+        ...treffer.map(f => el('button', { type:'button', onclick:() => { zu(); ausDemNetz(f.cid, f.name); } }, f.name, el('span', { class:'kurz' }, f.text))));
     } catch (f) { feld.replaceChildren(el('p', { class:'leise' }, f.message), los); }
   } }, `🌐 „${text}“ im Internet suchen`);
   feld.append(los);

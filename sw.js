@@ -1,6 +1,6 @@
 // Netz zuerst, damit neue Stände sofort ankommen; ohne Netz aus dem Speicher. Bei neuen Dateien: Liste und Nummer ändern.
-const C = 'chemie-15', DATEIEN = ['./', 'stil.css', 'aussehen.js', 'menue.js', 'manifest.webmanifest', 'js/app.js', 'js/daten.js', 'js/netz.js', 'js/szene.js', 'js/darstellungen.js', 'js/baukasten.js',
-  'lib/three.module.min.js', 'lib/three.core.min.js', 'lib/OrbitControls.js', 'lib/three-LICENSE', 'daten/molekuele.json', 'bilder/icon-192.png', 'bilder/icon-512.png'];
+const C = 'chemie-16', DATEIEN = ['./', 'stil.css', 'aussehen.js', 'menue.js', 'manifest.webmanifest', 'js/app.js', 'js/daten.js', 'js/netz.js', 'js/szene.js', 'js/darstellungen.js', 'js/baukasten.js',
+  'lib/three.module.min.js', 'lib/three.core.min.js', 'lib/OrbitControls.js', 'lib/three-LICENSE', 'daten/molekuele.json', 'daten/namen.json', 'bilder/icon-192.png', 'bilder/icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache:'reload' }))))); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   // nur eigene alte Speicher löschen, andere Apps teilen sich die Adresse

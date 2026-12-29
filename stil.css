@@ -45,6 +45,11 @@ dialog::backdrop { background:#000a; }
 #funde button[aria-pressed=true] span { color:inherit; }
 #funde span.kurz { min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
 #funde button.suchen { justify-content:center; margin-top:10px; border-color:var(--akzent); }
+.netz button { width:calc(100% - 24px); margin:4px 12px; justify-content:space-between; border-radius:12px; text-align:left; }
+.netz button.suchen { justify-content:center; border-color:var(--akzent); }
+#funde .netz button { width:100%; margin:0 0 5px; }
+.netz :is(h3, p) { margin:10px 14px 6px; font-size:13px; opacity:.75; } #funde .netz :is(h3, p) { margin-inline:0; }
+.netz button span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; opacity:.7; }
 /* Klein eingebettet, etwa im Baukasten: Dort stehen die Texte daneben, hier zählt das Bild. */
 .klein-drin #karte, .klein-drin #arten { display:none; }
 .klein-drin button { min-height:36px; padding:4px 12px; }
