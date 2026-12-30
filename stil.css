@@ -27,8 +27,7 @@ footer > * { pointer-events:auto; width:100%; max-width:520px; }
 .reihe:empty, .reihe:has(> [hidden]:only-child) { margin:0; }
 .punkt { display:inline-block; flex:none; width:12px; height:12px; border-radius:50%; border:1px solid #ffffff55; }
 #karte .reihe button, #karte .knopf { min-height:38px; padding:5px 12px; font-size:14px; }
-#arten { display:flex; gap:6px; justify-content:center; }
-#arten button { flex:1 1 0; min-width:0; padding:6px 4px; font-size:13px; }
+#arten button { flex:1 1 0; min-width:0; padding:4px; font-size:13px; line-height:1.2; }
 #meldung { position:fixed; left:50%; top:64px; translate:-50% 0; width:max-content; max-width:92%; padding:8px 16px; border-radius:8px; background:var(--text); color:var(--grund); text-align:center; pointer-events:none; }
 #meldung:empty { display:none; }
 #laden { position:fixed; inset:45% 0 auto; text-align:center; color:var(--leise); margin:0; }
