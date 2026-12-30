@@ -12,6 +12,9 @@ export class Szene {
     this.welt.add(this.kamera, new T.HemisphereLight('#ffffff', '#5a6480', 1.6));
     this.gruppe = new T.Group(); this.welt.add(this.gruppe);
     this.steuer = new OrbitControls(this.kamera, this.bild.domElement);
+    // Mausrad: eine Raste zählt wie in ChronoGlobe rund ein Viertel; Zwei-Finger-Zoom bleibt eins zu eins
+    this.bild.domElement.addEventListener('wheel', () => this.steuer.zoomSpeed = 5, { capture:true, passive:true });
+    this.bild.domElement.addEventListener('pointerdown', () => this.steuer.zoomSpeed = 1, { capture:true });
     this.steuer.addEventListener('change', () => this.male()); this.steuer.addEventListener('start', () => this.bewegt = true);
     this.kugel = new T.SphereGeometry(1, 32, 24); this.walze = new T.CylinderGeometry(1, 1, 1, 16, 1, true);
     this.stoffe = new Map(); this.schilder = new Map(); this.#tippen(getippt);
