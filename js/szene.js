@@ -83,6 +83,7 @@ export class Szene {
   groesse() {
     const b = this.ort.clientWidth, h = this.ort.clientHeight; if (!b || !h) return;
     this.bild.setSize(b, h); this.kamera.aspect = b / h; this.kamera.updateProjectionMatrix();
+    this.steuer.rotateSpeed = .008 * h / (2 * Math.PI); // in allen Apps je Bildpunkt derselbe Winkel
     if (!this.bewegt) this.blick(); else this.male();
   }
   male() {
