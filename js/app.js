@@ -123,7 +123,8 @@ function netzsuche(text, zu = schliesseListe) {
       feld.replaceChildren(el('h3', {}, treffer.length ? 'Im Internet gefunden' : 'Auch im Internet nichts gefunden.'),
         ...treffer.map(f => el('button', { type:'button', onclick:() => { zu(); ausDemNetz(f.cid, f.name); } }, f.name, el('span', { class:'kurz' }, f.text))));
     } catch (f) { feld.replaceChildren(el('p', { class:'leise' }, f.message), los); }
-  } }, `🌐 „${text}“ im Internet suchen`);
+  } });
+  hbZeige(los, 'welt', `„${text}“ im Internet suchen`);
   feld.append(los);
   return feld;
 }

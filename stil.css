@@ -6,7 +6,7 @@ body { background:radial-gradient(120% 90% at 50% 35%, #202c48, #0a0e18 75%); co
 #buehne { position:fixed; inset:0; }
 canvas { display:block; touch-action:none; }
 button, .knopf, input { font:inherit; color:inherit; }
-button, .knopf { min-height:44px; padding:8px 14px; border:1px solid var(--rand); border-radius:99px; background:var(--feld); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+button, .knopf { min-height:44px; padding:8px 14px; border:1px solid var(--rand); border-radius:8px; background:var(--feld); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
 button[aria-pressed=true] { background:var(--akzent); border-color:var(--akzent); color:var(--auf-akzent); }
 :focus-visible { outline:3px solid var(--akzent); outline-offset:2px; }
 header { position:fixed; top:0; left:0; right:0; display:flex; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px 0; pointer-events:none; }
@@ -19,7 +19,7 @@ header .hb-name { pointer-events:auto; }
 #wahl i { font-style:normal; color:var(--akzent); }
 footer { position:fixed; left:0; right:0; bottom:0; display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 8px calc(8px + env(safe-area-inset-bottom)); pointer-events:none; }
 footer > * { pointer-events:auto; width:100%; max-width:520px; }
-#karte { background:var(--feld); border:1px solid var(--rand); border-radius:18px; padding:12px 14px; max-height:36vh; overflow:auto; overscroll-behavior:contain; }
+#karte { background:var(--feld); border:1px solid var(--rand); border-radius:12px; padding:12px 14px; max-height:36vh; overflow:auto; overscroll-behavior:contain; }
 #karte h1 { margin:0; font-size:18px; line-height:1.25; }
 #karte p { margin:4px 0 0; }
 .leise { color:var(--leise); font-size:13px; }
@@ -29,16 +29,16 @@ footer > * { pointer-events:auto; width:100%; max-width:520px; }
 #karte .reihe button, #karte .knopf { min-height:38px; padding:5px 12px; font-size:14px; }
 #arten { display:flex; gap:6px; justify-content:center; }
 #arten button { flex:1 1 0; min-width:0; padding:6px 4px; font-size:13px; }
-#meldung { position:fixed; left:50%; top:64px; translate:-50% 0; width:max-content; max-width:92%; padding:8px 16px; border-radius:99px; background:var(--text); color:var(--grund); text-align:center; pointer-events:none; }
+#meldung { position:fixed; left:50%; top:64px; translate:-50% 0; width:max-content; max-width:92%; padding:8px 16px; border-radius:8px; background:var(--text); color:var(--grund); text-align:center; pointer-events:none; }
 #meldung:empty { display:none; }
 #laden { position:fixed; inset:45% 0 auto; text-align:center; color:var(--leise); margin:0; }
-dialog { width:min(520px, 100% - 16px); height:min(640px, 100% - 16px); max-width:none; max-height:none; padding:0 14px 14px; border:1px solid var(--rand); border-radius:20px; background:var(--blatt); color:var(--text); overflow:auto; overscroll-behavior:contain; }
+dialog { width:min(520px, 100% - 16px); height:min(640px, 100% - 16px); max-width:none; max-height:none; padding:0 14px 14px; border:1px solid var(--rand); border-radius:12px; background:var(--blatt); color:var(--text); overflow:auto; overscroll-behavior:contain; }
 dialog::backdrop { background:#000a; }
 #menue { height:max-content; max-height:calc(100% - 16px); }
 #menue a { color:var(--akzent); }
 .kopf { position:sticky; top:0; display:flex; align-items:center; gap:8px; padding:12px 0 8px; background:var(--blatt); }
 .kopf h2 { flex:1; margin:0; font-size:19px; }
-#suche { flex:1; min-width:0; min-height:44px; padding:8px 14px; border:1px solid var(--rand); border-radius:99px; background:var(--grund); font-size:16px; }
+#suche { flex:1; min-width:0; min-height:44px; padding:8px 14px; border:1px solid var(--rand); border-radius:8px; background:var(--grund); font-size:16px; }
 #funde h3 { margin:14px 0 6px; font-size:13px; font-weight:600; color:var(--leise); }
 #funde button { width:100%; justify-content:space-between; margin-bottom:5px; border-radius:12px; text-align:left; }
 #funde button span { color:var(--leise); white-space:nowrap; }
