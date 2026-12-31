@@ -74,9 +74,9 @@ pruefe('Im Rahmen: bereit, folgt der Adresse ohne Neuladen, meldet Angetipptes',
   await p.waitForFunction(() => gehoert.some(m => m.method === 'gewaehlt' && m.params.id === 'molekuele/koffein') && gehoert.findLast(m => m.method === 'platz').params.ganz === false);
   await p.waitForFunction(() => gehoert.some(m => m.method === 'offline' && m.params.fertig === 1));
 });
-pruefe('Allein: Knopf „In der Konsole öffnen“', async p => {
+pruefe('Allein: Knopf „In der Console öffnen“', async p => {
   await p.goto(ADR + '#s=molekuele/ethanol'); await da(p);
-  assert.equal(await p.getByRole('link', { name:/In der Konsole/ }).getAttribute('href'), 'https://holgerbuick.github.io/baukasten/?apps=chemie#molekuele/ethanol');
+  assert.equal(await p.getByRole('link', { name:/In der Console/ }).getAttribute('href'), 'https://holgerbuick.github.io/baukasten/?apps=chemie#molekuele/ethanol');
 });
 pruefe('Ohne Netz nach dem ersten Besuch', async p => {
   await p.goto(ADR); await da(p); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);

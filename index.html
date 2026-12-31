@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1320">
 <meta name="description" content="Moleküle in 3D: drehen, vergrößern, Atome antippen.">
-<title>Chemie · Moleküle in 3D</title>
+<title>Chemistry 3D · Moleküle in 3D</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="bilder/icon-192.png">
 <script src="/baukasten/aussehen.js"></script>
@@ -17,9 +17,9 @@
 <body>
 <main id="buehne" aria-label="3D-Ansicht. Ziehen dreht, zwei Finger vergrößern."></main>
 <header>
-  <span class="hb-name">Chemie</span>
-  <button type="button" id="wahl" aria-haspopup="dialog"><b id="titel">Chemie</b> <span id="titelFormel"></span><i aria-hidden="true">▾</i></button>
-  <span class="rechts"><hb-suche platz="Name oder Formel, z. B. H2O"></hb-suche><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="In der Konsole öffnen" title="In der Konsole öffnen" href="https://holgerbuick.github.io/baukasten/?apps=chemie"><svg viewBox="0 0 512 512" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><rect x="80" y="100" width="164" height="224" rx="30" fill="#fff"/><rect x="268" y="100" width="164" height="224" rx="30" fill="#ffc93c"/><rect x="80" y="356" width="236" height="60" rx="30" fill="#fff"/><circle cx="390" cy="386" r="42" fill="#c8302b"/></svg></a>
+  <span class="hb-name">Chemistry 3D</span>
+  <button type="button" id="wahl" aria-haspopup="dialog"><b id="titel">Chemistry 3D</b> <span id="titelFormel"></span><i aria-hidden="true">▾</i></button>
+  <span class="rechts"><hb-suche platz="Name oder Formel, z. B. H2O"></hb-suche><a class="bk-knopf" id="kasten" target="_blank" rel="noopener" aria-label="In der Console öffnen" title="In der Console öffnen" href="https://holgerbuick.github.io/baukasten/?apps=chemie"><svg viewBox="0 0 500 500" aria-hidden="true" style="width:28px;height:28px;flex:none;stroke:none;fill:none"><rect width="500" height="500" rx="112" fill="#223249"/><g fill="#6f88a8"><rect x="80" y="108" width="92" height="150" rx="18"/><rect x="204" y="108" width="92" height="150" rx="18"/><rect x="328" y="108" width="92" height="150" rx="18"/></g><path d="M126 262V330Q126 376 172 376H328Q374 376 374 330V262M250 262V376M160 184H216M284 184H340" fill="none" style="stroke:#45dcf5;stroke-width:22;stroke-linecap:round"/><circle cx="250" cy="376" r="40" fill="#45dcf5"/><circle cx="250" cy="376" r="15" fill="#0c3a55"/></svg></a>
   <button type="button" class="hb-rund hb-mehr" id="mehr" aria-haspopup="dialog" aria-label="Menü">⋯</button></span>
 </header>
 <footer>
@@ -37,7 +37,7 @@
 </dialog>
 
 <dialog id="menue" aria-label="Menü">
-  <div class="kopf"><h2>Chemie</h2><button type="button" class="hb-zu" data-zu aria-label="Schließen">✕</button></div>
+  <div class="kopf"><h2>Chemistry 3D</h2><button type="button" class="hb-zu" data-zu aria-label="Schließen">✕</button></div>
   <hb-menue name="Chemie 3D"></hb-menue>
   <p>Ziehen dreht das Molekül, zwei Finger (oder das Mausrad) vergrößern und verschieben. Ein Atom antippen zeigt, was es ist und woran es hängt.</p>
   <p>Die Formen sind gerechnete Näherungen (mit <a href="https://www.rdkit.org/">RDKit</a>), bei sehr kleinen Molekülen gemessene Werte. Echte Moleküle bewegen sich und haben oft mehrere Formen. Kristalle sind kleine Ausschnitte.</p>

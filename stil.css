@@ -62,3 +62,4 @@ html[data-theme=light] { color-scheme:light; --text:#1b2234; --leise:#545f78; --
 html[data-theme=light] body { background:radial-gradient(120% 90% at 50% 35%, #eef1f8, #c3cde2 80%); }
 html[data-theme=light] .punkt { border-color:#0006; }
 .aussehen button { flex:1; }
+@media (max-width:420px) { header, .rechts { gap:4px; } header { padding-left:8px; padding-right:8px; } #wahl { padding-left:8px; padding-right:8px; } }
