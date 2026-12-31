@@ -21,7 +21,7 @@ pruefe('Daten: Kennungen, Bindungen, Gruppen; die alten Kennungen bleiben', asyn
 });
 pruefe('Speicherliste in sw.js nennt nur vorhandene Dateien und alle Skripte', async () => {
   const liste = [...readFileSync(new URL('sw.js', WURZEL), 'utf8').split('DATEIEN = [')[1].split(']')[0].matchAll(/'([^']+)'/g)].map(m => m[1]);
-  for (const f of liste) assert(f === './' || existsSync(new URL(f, WURZEL)), f);
+  for (const f of liste) assert(f === './' || existsSync(new URL(f.startsWith('/baukasten/') ? '..' + f : f, WURZEL)), f);
   for (const f of ['js/app.js', 'js/daten.js', 'js/netz.js', 'js/szene.js', 'js/darstellungen.js', 'js/baukasten.js']) assert(liste.includes(f), f);
 });
 pruefe('Start: Koffein, keine Fehler, nichts ragt heraus, Molekül liegt in der freien Fläche', async p => {
