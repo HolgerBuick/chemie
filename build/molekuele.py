@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Erzeugt daten/molekuele.json. Braucht RDKit (pip install rdkit). Aufruf: python3 build/molekuele.py
 
-Neue Verbindung: eine Zeile in LISTE (Formel als SMILES), dann neu erzeugen und im Baukasten `python3 inhalte/bau.py`.
-Kennungen nie umbenennen und die Reihenfolge der Atome nicht ändern: Der Baukasten verweist darauf (UEBERGABE.md)."""
+Neue Verbindung: eine Zeile in LISTE (Formel als SMILES), dann neu erzeugen und in der Konsole `python3 inhalte/bau.py`.
+Kennungen nie umbenennen und die Reihenfolge der Atome nicht ändern: Die Konsole verweist darauf (UEBERGABE.md)."""
 import json, math, os
 from rdkit import Chem
 from rdkit.Chem import AllChem, rdMolDescriptors

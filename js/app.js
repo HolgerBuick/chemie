@@ -47,7 +47,7 @@ function nachfuehren(neu = false) {
   const id = daten.kennung(jetzt, atom);
   maleKarte();
   $('#kasten').href = imBaukasten(jetzt.paket ? '' : id); $('#kasten').hidden = DRIN;
-  // Allein gilt: ein anderes Molekül ist ein Schritt, zurück geht es mit der Zurück-Taste (im Baukasten führt der die Schritte)
+  // Allein gilt: ein anderes Molekül ist ein Schritt, zurück geht es mit der Zurück-Taste (in der Konsole führt der die Schritte)
   if (neu && !DRIN && location.hash.startsWith('#s=') && location.hash !== '#s=' + id) history.pushState(null, '', '#s=' + id);
   else history.replaceState(history.state, '', '#s=' + id);
 }
@@ -105,9 +105,9 @@ function maleListe() {
   $('#funde').replaceChildren(...!text ? [...daten.gruppen.flatMap(g => [el('h3', {}, g.name), ...l.filter(v => v.gruppe === g.id).map(knopf)]), ...teil]
     : [...l.length ? [el('h3', {}, `${l.length} gefunden`), ...l.map(knopf)] : [el('p', { class:'leise' }, 'Nichts gefunden.')], ...teil, ...text.length < 3 ? [] : [netzsuche(text)]]);
 }
-/** Was früher aus dem Internet geholt wurde. Der Baukasten kennt es nicht und erfährt es nicht. */
+/** Was früher aus dem Internet geholt wurde. Die Konsole kennt es nicht und erfährt es nicht. */
 const ausNetz = text => netz.funde().filter(v => !text || v.name.toLowerCase().includes(text.toLowerCase()));
-// Suche (Lupe oben: menue.js, im Baukasten fragt dessen Suchfeld dasselbe)
+// Suche (Lupe oben: menue.js, in der Konsole fragt dessen Suchfeld dasselbe)
 window.hbSuche = text => Object.assign(daten ? daten.suche(text).map(({ ding:v, guete, auch }) => ({ name:v.name, text:v.formel, id:daten.kennung(v), guete, auch, tu:() => { schliesseListe(); waehle(v); } })).concat(daten.atome(text, { malus:() => 1 }).map(({ ding:a, guete }) => ({ name:`${a.name} (${a.v.name})`, text:a.v.formel, id:daten.kennung(a.v, a.atom), guete, tu:() => { schliesseListe(); wunsch++; zeige(a.v, a.atom); erzaehle(); } })))
   .sort((a, b) => a.guete - b.guete) : [], { laedt:!daten });
 window.hbSuche.alles = true;

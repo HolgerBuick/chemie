@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Erzeugt daten/namen.json: unter welchen weiteren Namen (deutsch, englisch) ein Molekül zu finden ist. Aufruf: python3 build/namen.py
 
-Die Namen stehen in den Büchern des gemeinsamen Regals (../colab-knowledge-graph/buecher), welcher Eintrag welches Molekül ist, im Baukasten
-(../baukasten/inhalte/querverweise.json, Art „gleich“). Hier wird nichts von Hand eingetragen; ob es noch stimmt, prüft tests/bezuege.py im Baukasten."""
+Die Namen stehen in den Büchern des gemeinsamen Regals (../colab-knowledge-graph/buecher), welcher Eintrag welches Molekül ist, in der Konsole
+(../baukasten/inhalte/querverweise.json, Art „gleich“). Hier wird nichts von Hand eingetragen; ob es noch stimmt, prüft tests/bezuege.py in der Konsole."""
 import json, pathlib
 HIER = pathlib.Path(__file__).resolve().parent.parent
 REGAL = HIER.parent / 'colab-knowledge-graph/buecher'

@@ -74,9 +74,9 @@ pruefe('Im Rahmen: bereit, folgt der Adresse ohne Neuladen, meldet Angetipptes',
   await p.waitForFunction(() => gehoert.some(m => m.method === 'gewaehlt' && m.params.id === 'molekuele/koffein') && gehoert.findLast(m => m.method === 'platz').params.ganz === false);
   await p.waitForFunction(() => gehoert.some(m => m.method === 'offline' && m.params.fertig === 1));
 });
-pruefe('Allein: Knopf „Im Baukasten öffnen“', async p => {
+pruefe('Allein: Knopf „In der Konsole öffnen“', async p => {
   await p.goto(ADR + '#s=molekuele/ethanol'); await da(p);
-  assert.equal(await p.getByRole('link', { name:/Im Baukasten/ }).getAttribute('href'), 'https://holgerbuick.github.io/baukasten/?apps=chemie#molekuele/ethanol');
+  assert.equal(await p.getByRole('link', { name:/In der Konsole/ }).getAttribute('href'), 'https://holgerbuick.github.io/baukasten/?apps=chemie#molekuele/ethanol');
 });
 pruefe('Ohne Netz nach dem ersten Besuch', async p => {
   await p.goto(ADR); await da(p); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(500);
@@ -90,7 +90,7 @@ async function netz(p, pubchem = () => antwort(200, WASSER, 'chemical/x-mdl-sdfi
   await p.route('https://query.wikidata.org/**', r => r.fulfill(antwort(200, JSON.stringify({ results:{ bindings:[{ cid:{ value:'962' }, de:{ value:'Testwasser' }, d:{ value:'nur zum Prüfen' } }] } }))));
   await p.route('https://pubchem.ncbi.nlm.nih.gov/**', r => r.fulfill(pubchem()));
 }
-pruefe('Internet: nur auf Knopfdruck suchen, holen, merken; der Baukasten erfährt nichts Fremdes', async p => {
+pruefe('Internet: nur auf Knopfdruck suchen, holen, merken; die Konsole erfährt nichts Fremdes', async p => {
   let anfragen = 0; await netz(p); p.on('request', q => /wikidata|pubchem/.test(q.url()) && anfragen++);
   await p.goto(ADR); await da(p); await p.locator('#wahl').click(); await p.locator('#suche').fill('testwasser'); await p.getByText('Nichts gefunden.').waitFor(); assert.equal(anfragen, 0);
   await p.getByRole('button', { name:/im Internet suchen/ }).click(); await p.getByRole('button', { name:/Testwasser nur/ }).click(); await titel(p, 'Testwasser');

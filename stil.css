@@ -50,10 +50,10 @@ dialog::backdrop { background:#000a; }
 #funde .netz button { width:100%; margin:0 0 5px; }
 .netz :is(h3, p) { margin:10px 14px 6px; font-size:13px; opacity:.75; } #funde .netz :is(h3, p) { margin-inline:0; }
 .netz button span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; opacity:.7; }
-/* Klein eingebettet, etwa im Baukasten: Dort stehen die Texte daneben, hier zählt das Bild. */
+/* Klein eingebettet, etwa in der Konsole: Dort stehen die Texte daneben, hier zählt das Bild. */
 .klein-drin #karte, .klein-drin #arten { display:none; }
 .klein-drin button { min-height:36px; padding:4px 12px; }
-/* Der Knopf in den Baukasten sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
+/* Der Knopf in die Konsole sieht in allen Apps gleich aus (dort VERTRAG.md, „Gemeinsame Bedienung“) */
 .bk-knopf { display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box; width:44px; height:44px; padding:0; border-radius:50%; font-size:20px; line-height:1; text-decoration:none; } .bk-knopf[hidden] { display:none; }
 .bk-knopf { border:1px solid var(--rand); background:var(--feld); color:inherit; pointer-events:auto; }
 .rechts { display:flex; gap:8px; margin-left:auto; }

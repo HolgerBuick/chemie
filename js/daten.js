@@ -1,5 +1,5 @@
 // Die Verbindungen und ihre Kennungen. Weiß nichts von Darstellung und Bedienung.
-// Kennung: „molekuele/<verbindung>“, ein Atom „molekuele/<verbindung>.<nummer>“ (dieselben wie im Baukasten).
+// Kennung: „molekuele/<verbindung>“, ein Atom „molekuele/<verbindung>.<nummer>“ (dieselben wie in der Konsole).
 export const PAKET = 'molekuele';
 import { NETZPAKET, WEITERE } from './netz.js';
 const lies = async adresse => { const a = await fetch(adresse); if (!a.ok) throw Error(a.status + ' ' + adresse); return a.json(); };
