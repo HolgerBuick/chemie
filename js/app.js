@@ -86,7 +86,7 @@ function vonAdresse() {
   const fern = roh.match(/^pubchem\/(\d+)(?:\.(\d+))?$/);
   if (fern) return ausDemNetz(fern[1], undefined, fern[2] === undefined ? null : +fern[2]);
   if (roh) melde('Dazu gibt es hier noch nichts.');
-  if (!jetzt) zeige(daten.nach.get(!DRIN && merke.lies('zuletzt')) ?? daten.finde(ANFANG).v);
+  if (!jetzt) zeige(daten.finde(ANFANG).v);   // frei anfangen; weitermachen geht über das Startbild (menue.js)
 }
 
 // ---------- Darstellung ----------
