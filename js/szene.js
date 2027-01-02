@@ -15,6 +15,7 @@ export class Szene {
     // Mausrad: eine Raste zählt wie in ChronoGlobe rund ein Viertel; Zwei-Finger-Zoom bleibt eins zu eins
     this.bild.domElement.addEventListener('wheel', () => this.steuer.zoomSpeed = 5, { capture:true, passive:true });
     this.bild.domElement.addEventListener('pointerdown', () => this.steuer.zoomSpeed = 1, { capture:true });
+    this.drehen = hbDrehen.kamera(this.steuer); // frei drehen, in allen Apps gleich
     this.steuer.addEventListener('change', () => this.male()); this.steuer.addEventListener('start', () => this.bewegt = true);
     this.kugel = new T.SphereGeometry(1, 32, 24); this.walze = new T.CylinderGeometry(1, 1, 1, 16, 1, true);
     this.stoffe = new Map(); this.schilder = new Map(); this.#tippen(getippt);
@@ -77,13 +78,12 @@ export class Szene {
     for (const k of this.atome) { const { x, y, z } = k.position, r = k.userData.r; rx = Math.max(rx, Math.abs(x) + r); ry = Math.max(ry, Math.abs(y) + r); rz = Math.max(rz, Math.abs(z) + r); }
     rx = Math.max(rx, 1.4); ry = Math.max(ry, 1.4);
     const t = Math.tan(T.MathUtils.degToRad(15)), d = 1.12 * Math.max(ry / (t * frei / h), rx / (t * b / h)) + rz;
-    this.steuer.target.set(0, 0, 0); this.kamera.position.set(0, 0, d); this.steuer.minDistance = 4; this.steuer.maxDistance = d * 3;
+    this.drehen.aufrecht(); this.steuer.target.set(0, 0, 0); this.kamera.position.set(0, 0, d); this.steuer.minDistance = 4; this.steuer.maxDistance = d * 3;
     this.kamera.setViewOffset(b, h, 0, (unten - oben) / 2, b, h); this.steuer.update(); this.male();
   }
   groesse() {
     const b = this.ort.clientWidth, h = this.ort.clientHeight; if (!b || !h) return;
     this.bild.setSize(b, h); this.kamera.aspect = b / h; this.kamera.updateProjectionMatrix();
-    this.steuer.rotateSpeed = .008 * h / (2 * Math.PI); // in allen Apps je Bildpunkt derselbe Winkel
     if (!this.bewegt) this.blick(); else this.male();
   }
   male() {
